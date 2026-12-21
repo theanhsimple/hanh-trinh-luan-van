@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hành trình luận văn</title>
-<meta name="claude:search" content="Game cờ bàn ôn tập môn Phương pháp nghiên cứu khoa học cho học viên cao học, chơi theo đội trên một màn hình chiếu. Các đội đổ xúc xắc, đi trên bàn cờ 30 ô từ nhận đề tài tới bảo vệ luận văn, trả lời câu hỏi trắc nghiệm về đề tài, lý thuyết, giả thuyết, chọn mẫu, thang đo, EFA, CFA, SEM, trích dẫn. Có ô sự kiện, thẻ cơ hội, bảng điểm, luật chơi và ngân hàng câu hỏi có đáp án. Giống trò chơi bàn cờ đua về đích kết hợp đố vui.">
+<meta name="claude:search" content="Game cờ bàn ôn tập môn Phương pháp nghiên cứu khoa học cho học viên cao học, chơi theo đội trên một màn hình chiếu. Các đội đổ xúc xắc, đi trên bàn cờ 30 ô từ nhận đề tài tới bảo vệ luận văn, trả lời câu hỏi trắc nghiệm về đề tài, lý thuyết, giả thuyết, chọn mẫu, thang đo, EFA, CFA, SEM, trích dẫn. Có ô sự kiện, thẻ cơ hội, bảng điểm, luật chơi và ngân hàng câu hỏi có đáp án. Mở đầu bằng màn hình chọn số đội; luật chơi và câu hỏi ở trang riêng. Giống trò chơi bàn cờ đua về đích kết hợp đố vui.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -131,25 +131,57 @@ section h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:14px}
 .bank h3{font-size:21px;margin:22px 0 4px}
 .note{font-size:14px;color:var(--mut)}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+.view{display:none}.view.on{display:block}
+#home.on{display:block;background:var(--band);color:#fff;min-height:100vh;min-height:100dvh}
+.hero{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;overflow:hidden;max-width:1300px;margin:0 auto}
+.art{width:100%;height:auto;max-height:46vh;display:block;margin-top:12px}
+.hc{padding:8px max(6vw,20px) 32px}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center}.art{order:2;max-height:80vh}.hc{order:1}}
+.hc h1{font-size:clamp(44px,9vw,84px);font-weight:800;line-height:1}
+.hc p{font-size:clamp(17px,2.4vw,21px);margin:12px 0 22px;opacity:.9}
+.pick{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.pick span{font-weight:700}
+#pick{display:flex;gap:6px}
+#pick button{width:48px;background:rgba(255,255,255,.15);color:#fff;font-size:18px}
+#pick button[aria-pressed=true]{background:#fff;color:var(--band)}
+.go{background:var(--acc);color:#fff;font-size:22px;min-height:60px;padding:0 44px;border-radius:16px;box-shadow:0 6px 0 #c94327}
+.go:active{transform:translateY(3px);box-shadow:0 3px 0 #c94327}
+.links{display:flex;gap:18px;margin-top:22px}
+.links a{color:#fff;font-weight:700;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.bar{display:flex;align-items:center;gap:14px;background:var(--band);color:#fff;padding:8px max(4vw,12px);position:sticky;top:0;z-index:5}
+.bar strong{flex:1;font-size:18px}
+.bar a{color:#fff;text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center;padding:0 6px}
+.bar .back{font-size:30px;line-height:1;font-weight:800;padding:0 8px 4px}
+#v-game main{padding-top:16px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<header class="band">
- <div class="wrap">
-  <div>
+<section id="home" class="view">
+ <div class="hero">
+  <svg class="art" viewBox="0 0 800 520" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+   <path d="M-20 470 C140 470 150 360 300 360 S470 450 560 330 S600 170 720 150" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="70" stroke-linecap="round"/>
+   <g id="road"></g>
+   <g transform="translate(690 60)"><path d="M50 0 100 22 50 44 0 22Z" fill="#141a2a"/><path d="M22 32v20c0 8 13 13 28 13s28-5 28-13V32L50 44Z" fill="#2b3346"/><path d="M88 26v26" stroke="#ffd84a" stroke-width="4"/><circle cx="88" cy="56" r="6" fill="#ffd84a"/></g>
+   <g transform="translate(90 110) rotate(-14)"><rect width="86" height="86" rx="18" fill="#fff"/><rect y="78" width="86" height="10" rx="5" fill="#c9cfe0"/><circle cx="22" cy="22" r="8" fill="#141a2a"/><circle cx="43" cy="43" r="8" fill="#141a2a"/><circle cx="64" cy="64" r="8" fill="#141a2a"/></g>
+  </svg>
+  <div class="hc">
    <h1>Hành trình luận văn</h1>
-   <p>Game cờ bàn ôn tập môn Phương pháp nghiên cứu khoa học cho học viên cao học. Các đội đua từ lúc nhận đề tài tới ngày bảo vệ, mỗi ô là một câu hỏi.</p>
+   <p>Đua từ lúc nhận đề tài tới ngày bảo vệ. Trả lời đúng để tiến lên.</p>
+   <div class="pick" role="group" aria-label="Số đội"><span>Số đội</span><div id="pick"></div></div>
+   <button class="go" id="go">Vào chơi</button>
+   <div class="links"><a href="#luat-choi">Luật chơi</a><a href="#cau-hoi">61 câu hỏi</a></div>
   </div>
-  <nav><a href="#luat-choi">Luật chơi</a><a href="#ban-co">Sơ đồ bàn cờ</a><a href="#cau-hoi">Ngân hàng câu hỏi</a></nav>
  </div>
-</header>
+</section>
+<div class="view" id="v-game">
+<div class="bar"><a href="#home" class="back" aria-label="Về trang chủ">‹</a><strong>Hành trình luận văn</strong><a href="#luat-choi">Luật</a><a href="#cau-hoi">Câu hỏi</a></div>
 
 <main class="band">
  <div class="wrap" id="game">
   <div>
    <div class="board" id="board" aria-label="Bàn cờ 30 ô"></div>
-   <div class="legend" id="legend"></div>
+   
   </div>
   <aside>
    <div class="card">
@@ -162,22 +194,25 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
    </div>
    <div class="card">
     <table><thead><tr><th>Đội</th><th>Ô</th><th style="text-align:right">Điểm</th><th></th></tr></thead><tbody id="score"></tbody></table>
-    <p class="note" style="margin:8px 0 0">Nút ± để quản trò cộng hoặc trừ 5 điểm khi đội khác cướp lời đúng.</p>
+    
    </div>
    <div class="card"><ol id="log"></ol></div>
    <details class="card" id="setupBox">
-    <summary>Thiết lập đội và thời gian</summary>
+    <summary>Cài đặt</summary>
     <div class="setup" style="margin-top:10px">
      <div class="tr"><label for="nTeams" style="flex:1">Số đội</label><select id="nTeams"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></div>
      <div class="tr"><label for="secs" style="flex:1">Thời gian mỗi câu</label><select id="secs"><option value="0">Không giới hạn</option><option value="30">30 giây</option><option value="45" selected>45 giây</option><option value="60">60 giây</option></select></div>
      <div id="names" class="setup"></div>
-     <p class="note" style="margin:0">Đổi số đội sẽ bắt đầu ván mới. Đổi tên thì giữ nguyên ván.</p>
+     
     </div>
    </details>
   </aside>
  </div>
 </main>
 
+</div>
+<div class="view" id="v-luat">
+<div class="bar"><a href="#choi" class="back" aria-label="Về bàn cờ">‹</a><strong>Luật chơi</strong><a href="#choi">Chơi</a></div>
 <section class="band" id="luat-choi" style="background:var(--panel)">
  <div class="wrap">
   <h2>Luật chơi</h2>
@@ -225,6 +260,9 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
  </div>
 </section>
 
+</div>
+<div class="view" id="v-cau">
+<div class="bar"><a href="#choi" class="back" aria-label="Về bàn cờ">‹</a><strong>Ngân hàng câu hỏi</strong><a href="#choi">Chơi</a></div>
 <section class="band" id="cau-hoi" style="background:var(--panel)">
  <div class="wrap bank">
   <h2>Ngân hàng câu hỏi</h2>
@@ -233,7 +271,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
  </div>
 </section>
 
-<footer class="band"><div class="wrap">Thiết kế gốc cho lớp cao học. Trò chơi chỉ lưu tiến trình ván trên trình duyệt đang mở.</div></footer>
+</div>
 
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt">
  <div class="mod">
@@ -387,7 +425,7 @@ function drawBoard(){
   const toks=S.teams.map((m,k)=>m.pos===i?`<span class="tok" style="background:${COL[k]}" title="${esc(m.name)}">${k+1}</span>`:'').join('');
   const cap=t.t==='fin'?'<svg viewBox="0 0 40 30" aria-hidden="true"><path d="M20 2 38 10 20 18 2 10Z" fill="#141a2a"/><path d="M10 14v7c0 3 5 5 10 5s10-2 10-5v-7l-10 4.5Z" fill="#2b3346"/><path d="M34 11.5v10" stroke="#ffd84a" stroke-width="2"/><circle cx="34" cy="23" r="2" fill="#ffd84a"/></svg>':'';
   return `<div class="tile ${cls}${S.teams[S.turn]?.pos===i&&S.win<0?' now':''}" style="grid-row:${r+1};grid-column:${c+1};${cls?'':`--c:${STG[t.s].c}`}">
-   <b>${i+1}</b><span>${t.n}</span><small>${t.t==='q'?CAT[t.c]:t.t==='chal'?'Thử thách':t.t==='fin'?'Đích':t.t==='start'?'Xuất phát':DESC[t.t]}</small>${cap}${dir&&!cap?`<i class="dir" aria-hidden="true">${dir}</i>`:''}<div class="toks">${toks}</div></div>`}).join('');
+   <b>${i+1}</b><span>${t.n}</span>${cap}${dir&&!cap?`<i class="dir" aria-hidden="true">${dir}</i>`:''}<div class="toks">${toks}</div></div>`}).join('');
 }
 function drawDie(n){const P={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};$('die').innerHTML=Array.from({length:9},(_,i)=>`<i class="${P[n].includes(i)?'on':''}"></i>`).join('');$('die').setAttribute('aria-label','Xúc xắc: '+n)}
 function render(){
@@ -401,7 +439,7 @@ function render(){
  $('undo').disabled=busy||!H.length;
  const order=S.teams.map((m,i)=>i);
  $('score').innerHTML=order.map(i=>{const m=S.teams[i];return `<tr class="${i===S.turn&&S.win<0?'cur':''}"><td><span class="tok" style="background:${COL[i]};display:inline-grid;vertical-align:-5px;margin-right:6px">${i+1}</span>${esc(m.name)}</td><td>${m.pos+1}</td><td class="n">${m.pts}</td><td style="white-space:nowrap;text-align:right"><button class="pm" data-pm="${i},5" aria-label="Cộng 5 điểm cho ${esc(m.name)}">+</button> <button class="pm" data-pm="${i},-5" aria-label="Trừ 5 điểm của ${esc(m.name)}">−</button></td></tr>`}).join('');
- $('log').innerHTML=S.log.slice(0,12).map(l=>`<li>${esc(l)}</li>`).join('');
+ $('log').innerHTML=S.log.slice(0,3).map(l=>`<li>${esc(l)}</li>`).join('');
  $('secs').value=String(S.secs);$('nTeams').value=String(S.teams.length);
  const nm=$('names');
  if(nm.children.length!==S.teams.length)nm.innerHTML=S.teams.map((m,i)=>`<div class="tr"><span class="tok" style="background:${COL[i]}">${i+1}</span><input type="text" id="tn${i}" aria-label="Tên đội ${i+1}" value="${esc(m.name)}"></div>`).join('');
@@ -499,7 +537,7 @@ function next(){S.turn=(S.turn+1)%S.teams.length}
 
 // ---- static sections
 function statics(){
- $('legend').innerHTML=STG.map((s,i)=>`<span><i style="background:${s.c}"></i>${s.n}</span>`).join('')+'<span><i style="background:var(--ev)"></i>Sự kiện</span><span><i style="background:var(--ch)"></i>Thử thách</span>';
+ false&&(STG.map((s,i)=>`<span><i style="background:${s.c}"></i>${s.n}</span>`).join('')+'<span><i style="background:var(--ev)"></i>Sự kiện</span><span><i style="background:var(--ch)"></i>Thử thách</span>');
  $('flow').innerHTML=STG.map(s=>`<span style="background:${s.c}">${s.n}</span>`).join('');
  const sp=[
   ['adv','#b98900','Gặp GVHD góp ý (ô 4)','Tiến thêm 2 ô, không phải trả lời.'],
@@ -526,11 +564,20 @@ $('names').addEventListener('input',e=>{const i=+e.target.id.slice(2);if(S.teams
 $('score').addEventListener('click',e=>{const b=e.target.closest('[data-pm]');if(!b)return;const [i,v]=b.dataset.pm.split(',').map(Number);push();S.teams[i].pts+=v;log(`Quản trò ${v>0?'cộng':'trừ'} 5 điểm cho ${S.teams[i].name}.`);render()});
 addEventListener('keydown',e=>{if(e.key===' '&&!$('ov').classList.contains('open')&&!/INPUT|SELECT|BUTTON|SUMMARY/.test(document.activeElement.tagName)){e.preventDefault();roll()}});
 
+const VIEWS={home:'home',choi:'v-game','luat-choi':'v-luat','cau-hoi':'v-cau'};
+function route(){const k=location.hash.slice(1);const id=VIEWS[k]||(k==='ban-co'?'v-luat':'home');document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));scrollTo(0,0)}
+addEventListener('hashchange',route);
+function drawPick(){$('pick').innerHTML=[2,3,4,5,6].map(n=>`<button aria-pressed="${n===S.teams.length}" data-n="${n}">${n}</button>`).join('')}
+$('pick').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=+b.dataset.n;if(n!==S.teams.length){push();const names=S.teams.map(m=>m.name),secs=S.secs;S=fresh(n,names);S.secs=secs;$('names').innerHTML='';render()}drawPick()};
+$('go').onclick=()=>{location.hash='choi'};
+const road=[[-10,470],[60,468],[130,455],[190,425],[240,385],[300,362],[360,368],[420,395],[480,410],[540,370],[575,310],[610,250],[650,200],[700,170]];
+$('road').innerHTML=road.map(([x,y],i)=>`<rect x="${x-24}" y="${y-24}" width="48" height="48" rx="11" fill="${['#2d5bd7','#0b8a9c','#e2731c','#c8325f','#f6c433','#4b46b8'][i%6]}" stroke="#fff" stroke-width="3"/>`).join('')+[[300,362,'#e2731c'],[480,410,'#178a4c'],[575,310,'#c8325f']].map(([x,y,c])=>`<circle cx="${x}" cy="${y-34}" r="15" fill="${c}" stroke="#fff" stroke-width="4"/>`).join('');
+
 function start(d){
  let s=d&&d.teams?d:null;
  if(!s){try{s=JSON.parse(localStorage.getItem('htlv'))}catch(e){}}
  S=s&&s.teams?s:fresh(4);
- statics();render();
+ statics();render();drawPick();route();
  window.claude?.hot?.snapshot?.(()=>S);
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
