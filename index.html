@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hành trình luận văn</title>
+<meta name="claude:search" content="Game cờ bàn ôn tập môn Phương pháp nghiên cứu khoa học cho học viên cao học, chơi theo đội trên một màn hình chiếu. Các đội đổ xúc xắc, đi trên bàn cờ 30 ô từ nhận đề tài tới bảo vệ luận văn, trả lời câu hỏi trắc nghiệm về đề tài, lý thuyết, giả thuyết, chọn mẫu, thang đo, EFA, CFA, SEM, trích dẫn. Có ô sự kiện, thẻ cơ hội, bảng điểm, luật chơi và ngân hàng câu hỏi có đáp án. Giống trò chơi bàn cờ đua về đích kết hợp đố vui.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1422);--ink:light-dark(#141a2a,#eef1fa);--mut:light-dark(#566079,#a7b0c8);
+--band:light-dark(#2443b8,#182c80);--acc:#ff6b4a;--line:light-dark(#dfe3ee,#283150);--panel:light-dark(#f3f5fb,#161d31);
+--s0:#2d5bd7;--s1:#0b8a9c;--s2:#e2731c;--s3:#c8325f;--s4:#4b46b8;--ev:#f6c433;--ch:light-dark(#1d2433,#e9ecf6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:8px 16px;font-weight:700}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+header h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+header p{margin:6px 0 0;opacity:.88;max-width:60ch}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:#fff;background:rgba(255,255,255,.14);padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{background:rgba(255,255,255,.24)}
+#game{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+@media(max-width:980px){#game{grid-template-columns:minmax(0,1fr)}}
+.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;background:var(--panel);padding:8px;border-radius:16px}
+.tile{--c:var(--s0);position:relative;background:color-mix(in srgb,var(--c) 13%,var(--bg));border:2px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:12px;padding:6px 7px 30px;min-height:104px;display:flex;flex-direction:column;gap:2px}
+.tile b{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:13px;background:var(--c);color:#fff;font-size:13px;align-self:flex-start;padding-inline:6px}
+.tile span{font-size:14px;font-weight:700;line-height:1.2}
+.tile small{font-size:13px;color:var(--mut);line-height:1.2}
+.tile.ev{--c:#c89400;background:var(--ev);border-color:#c89400;color:#1d2433}
+.tile.ev small{color:#4a3b00}
+.tile.ch{--c:#ff6b4a;background:var(--ch);border-color:var(--ch);color:var(--bg)}
+.tile.ch small{color:color-mix(in srgb,var(--bg) 75%,var(--ch))}
+.tile.fin{--c:var(--acc);background:var(--acc);border-color:#d94a2a;color:#fff}
+.tile.fin small{color:#fff}
+.tile.fin b{background:#fff;color:#d94a2a}
+.tile.fin svg{position:absolute;right:6px;top:6px;width:38px}
+.tile .dir{position:absolute;right:7px;top:6px;font-size:13px;opacity:.55;font-weight:800}
+.tile.now{box-shadow:0 0 0 3px var(--ink)}
+.toks{position:absolute;left:5px;right:5px;bottom:4px;display:flex;flex-wrap:wrap;gap:3px}
+.tok{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;border:2px solid #fff;box-shadow:0 2px 3px rgba(0,0,0,.35)}
+@media(max-width:600px){.tile{min-height:78px;padding:4px 4px 26px}.tile span{font-size:13px}.tile small{display:none}.tile b{min-width:22px;height:22px;font-size:13px}.tok{width:18px;height:18px;font-size:13px;border-width:1px}.board{gap:4px;padding:4px}.tile.fin svg{display:none}}
+@media(max-width:420px){.tile span{font-size:13px;word-break:normal;hyphens:auto}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:var(--mut)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+aside{display:grid;gap:14px}
+.card{background:var(--panel);border-radius:16px;padding:16px}
+.turn{display:flex;align-items:center;gap:14px}
+.turn .who{flex:1}
+.turn .who small{display:block;color:var(--mut);font-size:13px}
+.turn .who strong{font-size:24px;line-height:1.15;display:block}
+.die{width:72px;height:72px;border-radius:16px;background:#fff;border:2px solid #141a2a;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:9px;flex:none;box-shadow:0 4px 0 #141a2a}
+.die i{width:12px;height:12px;border-radius:50%;background:#141a2a;place-self:center;visibility:hidden}
+.die i.on{visibility:visible}
+#roll{width:100%;margin-top:12px;background:var(--acc);color:#fff;font-size:19px;min-height:54px}
+#roll:hover:not(:disabled){filter:brightness(1.07)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ghost{background:transparent;border:2px solid var(--line)}
+.ghost:hover{border-color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mut);font-weight:500}
+td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+tr.cur td{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.pm{min-height:32px;min-width:32px;padding:0 6px;border-radius:8px;background:transparent;border:1px solid var(--line);font-size:14px}
+#log{margin:0;padding-left:18px;font-size:14px;color:var(--mut);max-height:170px;overflow:auto}
+#log li+li{margin-top:3px}
+#log li:first-child{color:var(--ink)}
+label{font-size:14px;color:var(--mut)}
+.setup{display:grid;gap:8px}
+.setup input[type=text]{width:100%;font-size:16px;padding:8px 10px;border-radius:8px;border:2px solid var(--line);background:var(--bg);min-height:44px}
+.setup .tr{display:flex;gap:8px;align-items:center}
+.setup .tr .tok{flex:none}
+select{font-size:16px;padding:8px;border-radius:8px;border:2px solid var(--line);background:var(--bg);min-height:44px}
+details.card summary{cursor:pointer;font-weight:700;min-height:28px}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(10,14,28,.62);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.ov.open{display:flex}
+.mod{background:var(--bg);color:var(--ink);border-radius:20px;max-width:760px;width:100%;max-height:calc(100% - 8px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.mh{background:var(--mc,var(--band));color:#fff;padding:16px 22px;border-radius:20px 20px 0 0}
+.mh small{opacity:.9;font-size:14px}
+.mh h3{font-size:clamp(22px,3vw,30px);margin-top:2px}
+.mb{padding:20px 22px 22px}
+.q{font-size:clamp(18px,2.4vw,24px);font-weight:700;line-height:1.35;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--panel);border:2px solid var(--line);font-weight:500;font-size:clamp(16px,2vw,19px);padding:12px 14px;line-height:1.35}
+.opt em{font-style:normal;font-weight:800;flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-size:15px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.ok{border-color:#178a4c;background:color-mix(in srgb,#178a4c 16%,var(--bg))}
+.opt.ok em{background:#178a4c;color:#fff}
+.opt.bad{border-color:#d33b3b;background:color-mix(in srgb,#d33b3b 14%,var(--bg))}
+.opt.bad em{background:#d33b3b;color:#fff}
+.opt:disabled{opacity:1;cursor:default}
+.fb{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--panel);display:none}
+.fb.show{display:block}
+.fb strong{font-size:19px;display:block;margin-bottom:4px}
+.timer{height:8px;border-radius:4px;background:var(--line);margin:-4px 0 16px;overflow:hidden}
+.timer div{height:100%;background:var(--acc);width:100%;transition:width 1s linear}
+.mf{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:16px}
+.mf[hidden]{display:none}
+.primary{background:var(--acc);color:#fff;font-size:17px}
+.big{font-size:clamp(18px,2.4vw,22px);margin:0}
+/* lower sections */
+section h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:14px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.rules .card h3{font-size:19px;margin-bottom:8px}
+.rules ul,.rules ol{margin:0;padding-left:20px}
+.rules li+li{margin-top:4px}
+.ti{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.ti div{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--panel)}
+.ti b{flex:none;width:30px;height:30px;border-radius:15px;display:grid;place-items:center;color:#fff;font-size:13px}
+.ti p{margin:0;font-size:15px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 18px}
+.flow span{color:#fff;padding:8px 14px;border-radius:999px;font-weight:700;font-size:15px}
+.bank details{border-bottom:1px solid var(--line);padding:10px 0}
+.bank summary{cursor:pointer;font-weight:500;min-height:28px}
+.bank ol{margin:8px 0 6px;padding-left:22px}
+.bank li.r{font-weight:700;color:#178a4c}
+.bank .ex{margin:0;color:var(--mut);font-size:15px}
+.bank h3{font-size:21px;margin:22px 0 4px}
+.note{font-size:14px;color:var(--mut)}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div>
+   <h1>Hành trình luận văn</h1>
+   <p>Game cờ bàn ôn tập môn Phương pháp nghiên cứu khoa học cho học viên cao học. Các đội đua từ lúc nhận đề tài tới ngày bảo vệ, mỗi ô là một câu hỏi.</p>
+  </div>
+  <nav><a href="#luat-choi">Luật chơi</a><a href="#ban-co">Sơ đồ bàn cờ</a><a href="#cau-hoi">Ngân hàng câu hỏi</a></nav>
+ </div>
+</header>
+
+<main class="band">
+ <div class="wrap" id="game">
+  <div>
+   <div class="board" id="board" aria-label="Bàn cờ 30 ô"></div>
+   <div class="legend" id="legend"></div>
+  </div>
+  <aside>
+   <div class="card">
+    <div class="turn">
+     <div class="who"><small>Lượt của</small><strong id="who">Đội 1</strong><small id="where">Đang ở ô 1</small></div>
+     <div class="die" id="die" aria-live="polite" aria-label="Xúc xắc"></div>
+    </div>
+    <button id="roll">Đổ xúc xắc</button>
+    <div class="row"><button class="ghost" id="undo">Hoàn tác lượt</button><button class="ghost" id="new">Ván mới</button></div>
+   </div>
+   <div class="card">
+    <table><thead><tr><th>Đội</th><th>Ô</th><th style="text-align:right">Điểm</th><th></th></tr></thead><tbody id="score"></tbody></table>
+    <p class="note" style="margin:8px 0 0">Nút ± để quản trò cộng hoặc trừ 5 điểm khi đội khác cướp lời đúng.</p>
+   </div>
+   <div class="card"><ol id="log"></ol></div>
+   <details class="card" id="setupBox">
+    <summary>Thiết lập đội và thời gian</summary>
+    <div class="setup" style="margin-top:10px">
+     <div class="tr"><label for="nTeams" style="flex:1">Số đội</label><select id="nTeams"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></div>
+     <div class="tr"><label for="secs" style="flex:1">Thời gian mỗi câu</label><select id="secs"><option value="0">Không giới hạn</option><option value="30">30 giây</option><option value="45" selected>45 giây</option><option value="60">60 giây</option></select></div>
+     <div id="names" class="setup"></div>
+     <p class="note" style="margin:0">Đổi số đội sẽ bắt đầu ván mới. Đổi tên thì giữ nguyên ván.</p>
+    </div>
+   </details>
+  </aside>
+ </div>
+</main>
+
+<section class="band" id="luat-choi" style="background:var(--panel)">
+ <div class="wrap">
+  <h2>Luật chơi</h2>
+  <div class="rules">
+   <div class="card" style="background:var(--bg)">
+    <h3>Mục tiêu và chuẩn bị</h3>
+    <ul>
+     <li>Đưa luận văn của đội từ ô Nhận quyết định giao đề tài tới ô Bảo vệ luận văn và bảo vệ thành công trước các đội khác.</li>
+     <li>Chia lớp thành 2 đến 6 đội, mỗi đội 3 đến 6 học viên, cử một người trả lời.</li>
+     <li>Một quản trò (giảng viên hoặc lớp trưởng) điều khiển màn hình chiếu, đọc câu hỏi và bấm đáp án đội chọn.</li>
+     <li>Một ván khoảng 45 đến 60 phút với 4 đội.</li>
+    </ul>
+   </div>
+   <div class="card" style="background:var(--bg)">
+    <h3>Mỗi lượt</h3>
+    <ol>
+     <li>Đội đến lượt bấm Đổ xúc xắc và đi số ô tương ứng.</li>
+     <li>Ô kiến thức: đội có 45 giây thảo luận, chọn một đáp án.</li>
+     <li>Trả lời đúng được 10 điểm và ở lại ô mới. Trả lời sai thì quay về ô cũ, coi như phải làm lại bước đó.</li>
+     <li>Hết giờ mà chưa chọn thì tính là sai.</li>
+     <li>Đội khác có thể giơ tay cướp lời sau khi đội chính sai: đúng được 5 điểm (quản trò bấm +).</li>
+    </ol>
+   </div>
+   <div class="card" style="background:var(--bg)">
+    <h3>Về đích và xếp hạng</h3>
+    <ul>
+     <li>Không cần đổ đúng số: chạm ô 30 là vào phần bảo vệ.</li>
+     <li>Bảo vệ gồm tối đa 3 câu hỏi ngẫu nhiên từ mọi chương. Đúng 2 câu là bảo vệ thành công, được 50 điểm và thắng ván.</li>
+     <li>Sai 2 câu thì hội đồng yêu cầu chỉnh sửa: lùi 3 ô, lượt sau thử lại.</li>
+     <li>Nếu hết giờ học mà chưa ai bảo vệ xong, xếp hạng theo ô đang đứng, bằng ô thì so điểm.</li>
+    </ul>
+   </div>
+  </div>
+  <h3 style="font-size:21px;margin:26px 0 10px">Ô đặc biệt</h3>
+  <div class="ti" id="special"></div>
+ </div>
+</section>
+
+<section class="band" id="ban-co">
+ <div class="wrap">
+  <h2>Sơ đồ bàn cờ</h2>
+  <p style="margin:0 0 6px;max-width:70ch">Bàn cờ có 30 ô chạy hình chữ chi, chia thành 5 giai đoạn theo đúng tiến trình làm luận văn. Mỗi ô kiến thức rút câu hỏi từ một chương, câu hỏi không lặp lại cho tới khi dùng hết chương đó.</p>
+  <div class="flow" id="flow"></div>
+  <div class="scroll"><table class="stack" id="map"><thead><tr><th>Ô</th><th>Tên ô</th><th>Giai đoạn</th><th>Loại và hiệu ứng</th></tr></thead><tbody></tbody></table></div>
+ </div>
+</section>
+
+<section class="band" id="cau-hoi" style="background:var(--panel)">
+ <div class="wrap bank">
+  <h2>Ngân hàng câu hỏi</h2>
+  <p style="margin:0;max-width:70ch">Bấm vào từng câu để xem đáp án đúng (in đậm) và giải thích. Ngưỡng thống kê theo các giáo trình phổ biến như Hair và cộng sự (Multivariate Data Analysis), Nguyễn Đình Thọ; giảng viên có thể điều chỉnh theo quy định của khoa.</p>
+  <div id="bank"></div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">Thiết kế gốc cho lớp cao học. Trò chơi chỉ lưu tiến trình ván trên trình duyệt đang mở.</div></footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt">
+ <div class="mod">
+  <div class="mh" id="mh"><small id="ms"></small><h3 id="mt"></h3></div>
+  <div class="mb" id="mb"></div>
+ </div>
+</div>
+
+<script>
+{
+const STG=[{n:'Khởi động đề tài',c:'var(--s0)'},{n:'Xây dựng đề cương',c:'var(--s1)'},{n:'Thiết kế và thu thập',c:'var(--s2)'},{n:'Phân tích dữ liệu',c:'var(--s3)'},{n:'Hoàn thiện và bảo vệ',c:'var(--s4)'}];
+const CAT={
+dt:'Đề tài và vấn đề nghiên cứu',lt:'Tổng quan và lý thuyết',mt:'Mục tiêu, câu hỏi, giả thuyết',pp:'Thiết kế và phương pháp',
+td:'Thang đo và bảng hỏi',mau:'Chọn mẫu và thu thập dữ liệu',pt:'Phân tích dữ liệu',vt:'Viết, trích dẫn và đạo đức'};
+// t: q=câu hỏi, start, adv=tiến, back=lùi, chance=thẻ cơ hội, chal=thử thách, fin=bảo vệ
+const T=[
+{n:'Nhận đề tài',t:'start',s:0},
+{n:'Ý tưởng nghiên cứu',t:'q',c:'dt',s:0},
+{n:'Vấn đề nghiên cứu',t:'q',c:'dt',s:0},
+{n:'Gặp GVHD góp ý',t:'adv',v:2,s:0},
+{n:'Tổng quan tài liệu',t:'q',c:'lt',s:0},
+{n:'Khoảng trống nghiên cứu',t:'q',c:'dt',s:0},
+{n:'Cơ sở lý thuyết',t:'q',c:'lt',s:1},
+{n:'Thẻ cơ hội',t:'chance',s:1},
+{n:'Mục tiêu và câu hỏi',t:'q',c:'mt',s:1},
+{n:'Giả thuyết',t:'q',c:'mt',s:1},
+{n:'Mô hình nghiên cứu',t:'q',c:'mt',s:1},
+{n:'Hội đồng duyệt đề cương',t:'chal',v:3,s:1},
+{n:'Thiết kế nghiên cứu',t:'q',c:'pp',s:2},
+{n:'Thang đo',t:'q',c:'td',s:2},
+{n:'Bảng hỏi',t:'q',c:'td',s:2},
+{n:'Thẻ cơ hội',t:'chance',s:2},
+{n:'Chọn mẫu',t:'q',c:'mau',s:2},
+{n:'Cỡ mẫu',t:'q',c:'mau',s:2},
+{n:'Dữ liệu bị lỗi',t:'back',v:3,s:2},
+{n:'Phương pháp thu thập',t:'q',c:'pp',s:2},
+{n:'Độ tin cậy thang đo',t:'q',c:'pt',s:3},
+{n:'Phân tích EFA',t:'q',c:'pt',s:3},
+{n:'Thẻ cơ hội',t:'chance',s:3},
+{n:'Phân tích CFA',t:'q',c:'pt',s:3},
+{n:'SEM và hồi quy',t:'q',c:'pt',s:3},
+{n:'Kiểm tra trùng lặp',t:'chal',v:2,c:'vt',s:4},
+{n:'Thảo luận kết quả',t:'q',c:'vt',s:4},
+{n:'Trích dẫn tài liệu',t:'q',c:'vt',s:4},
+{n:'Hội đồng chất vấn',t:'chal',v:4,s:4},
+{n:'Bảo vệ luận văn',t:'fin',s:4}];
+const FIN=T.length-1;
+const DESC={start:'Xuất phát',q:'Câu hỏi: đúng +10 điểm, sai quay về ô cũ',adv:'Tiến thêm 2 ô',back:'Lùi 3 ô, mất công làm lại',chance:'Rút một thẻ cơ hội',fin:'Trả lời 3 câu, đúng 2 câu là thắng (+50)'};
+const sub=t=>t.t==='q'?CAT[t.c]:t.t==='chal'?`Thử thách: đúng +20, sai lùi ${t.v}`:DESC[t.t];
+
+// [câu hỏi, [A,B,C,D], đáp án đúng (0-3), giải thích]
+const Q={
+dt:[
+['Một học viên chọn đề tài “Marketing số tại Việt Nam”. Nhận xét nào đúng nhất?',['Đề tài tốt vì rộng, dễ tìm tài liệu','Đề tài quá rộng, cần thu hẹp đối tượng, bối cảnh và khía cạnh nghiên cứu','Chỉ cần thêm mốc năm là đủ','Nên chuyển sang nghiên cứu định tính là ổn'],1,'Đề tài thạc sĩ cần phạm vi rõ: ai (đối tượng), ở đâu, khi nào và khía cạnh nào (ví dụ: tác động của nội dung video ngắn đến ý định mua mỹ phẩm của Gen Z tại TP.HCM).'],
+['“Khoảng trống nghiên cứu” (research gap) là gì?',['Phần nội dung tác giả quên viết trong chương 1','Điều mà các nghiên cứu trước chưa giải quyết, còn mâu thuẫn hoặc chưa kiểm định trong bối cảnh mới','Số trang còn thiếu so với quy định','Khoảng thời gian giữa hai lần thu thập dữ liệu'],1,'Khoảng trống có thể là khoảng trống lý thuyết, bối cảnh, phương pháp, hoặc kết quả trái chiều giữa các nghiên cứu trước.'],
+['Tiêu chí nào KHÔNG dùng để đánh giá tính khả thi của một đề tài?',['Dữ liệu có thể tiếp cận được','Phù hợp thời gian và nguồn lực','Kết quả chắc chắn ủng hộ quan điểm của người viết','Có ý nghĩa khoa học và thực tiễn'],2,'Không thể biết trước kết quả. Đề tài khả thi là đề tài có dữ liệu, có nguồn lực và có giá trị, bất kể kết quả ủng hộ hay bác bỏ giả thuyết.'],
+['Tên đề tài nào được viết tốt nhất?',['Nghiên cứu về ngân hàng','Các yếu tố ảnh hưởng đến ý định sử dụng ví điện tử của sinh viên tại TP.HCM','Ví điện tử: xu hướng tất yếu?','Tìm hiểu một số vấn đề về thanh toán'],1,'Tên tốt thể hiện được biến phụ thuộc, nhóm biến độc lập, đối tượng và bối cảnh, không dùng câu hỏi tu từ.'],
+['Vấn đề nghiên cứu khác chủ đề nghiên cứu ở điểm nào?',['Không khác gì nhau','Vấn đề nghiên cứu là một vướng mắc cụ thể, có bằng chứng tồn tại và cần lời giải; chủ đề chỉ là lĩnh vực chung','Chủ đề luôn hẹp hơn vấn đề nghiên cứu','Vấn đề nghiên cứu chỉ có trong nghiên cứu định tính'],1,'Ví dụ: chủ đề là “thương mại điện tử”; vấn đề là “tỷ lệ bỏ giỏ hàng của sàn X tăng từ 60% lên 75% trong năm 2025”.'],
+['Tính cấp thiết của đề tài nên được lập luận chủ yếu bằng gì?',['Cảm nhận cá nhân của người viết','Số liệu thực tiễn và khoảng trống từ các nghiên cứu trước','Số lượng tài liệu tham khảo càng nhiều càng tốt','Ý kiến của bạn bè cùng lớp'],1,'Tính cấp thiết gồm hai vế: thực tiễn (có số liệu chứng minh vấn đề) và lý thuyết (khoảng trống nghiên cứu).'],
+['Một ngân hàng thuê nhóm nghiên cứu tìm nguyên nhân khách hàng ngừng dùng thẻ tín dụng để đưa ra giải pháp giữ chân. Đây là loại nghiên cứu nào?',['Nghiên cứu cơ bản','Nghiên cứu ứng dụng','Nghiên cứu thuần lý thuyết','Tổng quan hệ thống'],1,'Nghiên cứu ứng dụng giải quyết một vấn đề thực tiễn cụ thể; nghiên cứu cơ bản nhằm phát triển hoặc kiểm định lý thuyết.']],
+lt:[
+['Mô hình chấp nhận công nghệ TAM (Davis, 1989) giải thích ý định sử dụng chủ yếu qua hai nhân tố nào?',['Giá cả và chất lượng','Nhận thức sự hữu ích và nhận thức tính dễ sử dụng','Chuẩn chủ quan và thói quen','Rủi ro và niềm tin'],1,'TAM gồm Perceived Usefulness và Perceived Ease of Use, tác động đến thái độ và ý định sử dụng.'],
+['Theo thuyết hành vi có kế hoạch TPB (Ajzen, 1991), ý định hành vi chịu tác động của ba nhân tố nào?',['Thái độ, chuẩn chủ quan, nhận thức kiểm soát hành vi','Hữu ích, dễ sử dụng, rủi ro','Tin cậy, đáp ứng, đồng cảm','Giá, sản phẩm, phân phối'],0,'TPB mở rộng thuyết hành động hợp lý TRA bằng cách bổ sung nhận thức kiểm soát hành vi.'],
+['Mục đích chính của phần tổng quan tài liệu là gì?',['Tóm tắt lần lượt từng bài báo đã đọc','Hệ thống hóa nghiên cứu trước, chỉ ra khoảng trống và làm nền cho mô hình, giả thuyết','Chứng minh người viết đã đọc nhiều','Làm đủ số trang của chương 2'],1,'Tổng quan tốt là tổng hợp và phản biện, không phải liệt kê.'],
+['Nguồn nào nên được ưu tiên khi viết tổng quan ở bậc thạc sĩ?',['Bài báo trên tạp chí có bình duyệt (Scopus, Web of Science, tạp chí uy tín trong nước)','Blog cá nhân','Wikipedia','Bài đăng trên mạng xã hội'],0,'Tạp chí có bình duyệt bảo đảm chất lượng khoa học. Wikipedia chỉ nên dùng để tìm hiểu ban đầu, không trích dẫn.'],
+['Mô hình SERVQUAL (Parasuraman và cộng sự, 1988) đo chất lượng dịch vụ qua bao nhiêu thành phần?',['3','4','5','7'],2,'Năm thành phần: tin cậy, đáp ứng, đảm bảo, đồng cảm và phương tiện hữu hình.'],
+['Cách trình bày tổng quan tài liệu nào được khuyến khích?',['Tóm tắt từng bài theo thứ tự năm xuất bản','Tổng hợp theo chủ đề hoặc theo biến, so sánh, chỉ ra điểm đồng thuận và mâu thuẫn','Chép nguyên văn phần tóm tắt của các bài báo','Chỉ dùng tài liệu tiếng Việt cho dễ đọc'],1,'Tổ chức theo chủ đề giúp người đọc thấy rõ các kết quả đã có và chỗ còn trống.'],
+['Trong nghiên cứu định lượng theo hướng diễn dịch, lý thuyết đóng vai trò gì?',['Được xây dựng sau khi có dữ liệu','Là nền tảng để rút ra giả thuyết, sau đó kiểm định bằng dữ liệu','Không cần thiết nếu có dữ liệu lớn','Chỉ để trình bày cho đủ chương 2'],1,'Diễn dịch đi từ lý thuyết đến giả thuyết rồi kiểm định; quy nạp (thường gặp ở định tính) đi từ dữ liệu đến lý thuyết.']],
+mt:[
+['Câu hỏi nghiên cứu nào phù hợp nhất cho một nghiên cứu định lượng?',['Ví điện tử là gì?','Nhận thức sự hữu ích ảnh hưởng thế nào đến ý định sử dụng ví điện tử của sinh viên?','Có nên dùng ví điện tử không?','Ví điện tử có tốt không?'],1,'Câu hỏi định lượng nêu rõ mối quan hệ giữa các biến có thể đo lường được.'],
+['Giả thuyết nào được phát biểu đúng chuẩn?',['Quảng cáo có thể có liên quan gì đó tới doanh số','H1: Mức độ tin cậy của KOL có tác động cùng chiều đến ý định mua của người tiêu dùng','Doanh số sẽ tăng','Doanh nghiệp nên tăng ngân sách quảng cáo'],1,'Giả thuyết tốt nêu rõ biến độc lập, biến phụ thuộc, chiều tác động và có thể kiểm định được.'],
+['Trong mô hình “Chất lượng dịch vụ → Sự hài lòng → Lòng trung thành”, Sự hài lòng đóng vai trò gì?',['Biến độc lập','Biến trung gian','Biến điều tiết','Biến kiểm soát'],1,'Biến trung gian (mediator) truyền dẫn tác động từ biến độc lập sang biến phụ thuộc.'],
+['“Thu nhập làm thay đổi mức độ tác động của giá đến ý định mua.” Thu nhập ở đây là biến gì?',['Biến trung gian','Biến điều tiết','Biến phụ thuộc','Biến tiềm ẩn bậc hai'],1,'Biến điều tiết (moderator) làm mạnh lên, yếu đi hoặc đổi chiều một mối quan hệ.'],
+['Giả thuyết không (H0) trong kiểm định thống kê thường phát biểu điều gì?',['Có mối quan hệ mạnh giữa hai biến','Không có mối quan hệ hoặc không có khác biệt (hệ số bằng 0)','Mô hình phù hợp hoàn toàn','Mẫu đại diện cho tổng thể'],1,'Ta tìm bằng chứng để bác bỏ H0. Bác bỏ H0 thì ủng hộ giả thuyết nghiên cứu.'],
+['Mục tiêu nghiên cứu tốt cần đáp ứng điều gì?',['Càng nhiều mục tiêu càng tốt','Cụ thể, đo lường được và gắn trực tiếp với câu hỏi nghiên cứu','Viết chung chung để dễ đạt','Giống hệt tên đề tài'],1,'Thường gồm mục tiêu tổng quát và 3 đến 4 mục tiêu cụ thể, mỗi mục tiêu ứng với một câu hỏi nghiên cứu.'],
+['Đề tài “Tác động của đòn bẩy tài chính đến ROA của các doanh nghiệp niêm yết trên HOSE”. Biến phụ thuộc là gì?',['Đòn bẩy tài chính','ROA','Quy mô doanh nghiệp','Sàn HOSE'],1,'ROA là kết quả cần giải thích. Đòn bẩy là biến độc lập; quy mô thường là biến kiểm soát.']],
+pp:[
+['Một thương hiệu muốn hiểu sâu vì sao Gen Z tẩy chay sản phẩm của mình, hiện chưa có lý thuyết nào giải thích rõ. Phương pháp phù hợp nhất?',['Khảo sát 1.000 người và chạy SEM','Định tính: phỏng vấn sâu hoặc thảo luận nhóm','Hồi quy dữ liệu bảng','Phân tích chuỗi thời gian doanh số'],1,'Khi cần khám phá động cơ và ý nghĩa, chưa có khung lý thuyết rõ, nghiên cứu định tính phù hợp hơn.'],
+['Cần kiểm định một mô hình có 6 giả thuyết trên 400 khách hàng dùng app ngân hàng. Cách tiếp cận phù hợp?',['Phỏng vấn sâu 10 khách hàng','Định lượng: khảo sát bằng bảng hỏi, phân tích CFA và SEM','Nghiên cứu tình huống một chi nhánh','Quan sát tham dự'],1,'Kiểm định nhiều giả thuyết trên mẫu lớn là thế mạnh của định lượng.'],
+['Thiết kế hỗn hợp “tuần tự khám phá” (exploratory sequential) được tiến hành như thế nào?',['Định lượng trước, định tính sau để giải thích','Định tính trước để khám phá và điều chỉnh thang đo, sau đó định lượng để kiểm định','Chạy cả hai song song rồi so sánh','Chỉ dùng định tính nhưng có thống kê mô tả'],1,'Đây là thiết kế phổ biến ở luận văn: phỏng vấn chuyên gia hoặc thảo luận nhóm để hiệu chỉnh thang đo rồi khảo sát chính thức.'],
+['Dữ liệu lấy từ báo cáo tài chính đã kiểm toán của các doanh nghiệp niêm yết là loại dữ liệu gì?',['Sơ cấp','Thứ cấp','Định tính','Thực nghiệm'],1,'Dữ liệu thứ cấp do người khác thu thập cho mục đích khác; dữ liệu sơ cấp do chính người nghiên cứu thu thập.'],
+['Nghiên cứu cắt ngang (cross-sectional) là gì?',['Thu thập dữ liệu tại một thời điểm','Theo dõi cùng một nhóm qua nhiều năm','Chia đối tượng thành nhóm thực nghiệm và đối chứng','Chỉ khảo sát một doanh nghiệp'],0,'Hầu hết khảo sát luận văn là cắt ngang, đây cũng là một hạn chế cần nêu khi bàn về quan hệ nhân quả.'],
+['Khảo sát cho thấy doanh nghiệp chi nhiều cho quảng cáo thì doanh thu cao hơn. Kết luận nào chặt chẽ nhất?',['Quảng cáo chắc chắn làm tăng doanh thu','Hai biến có tương quan, chưa đủ khẳng định nhân quả','Doanh thu cao làm tăng quảng cáo','Không thể kết luận gì'],1,'Tương quan không đồng nghĩa nhân quả: có thể có quan hệ ngược chiều (doanh thu cao nên chi nhiều) hoặc biến bị bỏ sót như quy mô doanh nghiệp.'],
+['Thiết kế nào cho phép kết luận nhân quả mạnh nhất?',['Khảo sát cắt ngang','Thực nghiệm có nhóm đối chứng và phân nhóm ngẫu nhiên (ví dụ A/B test)','Phỏng vấn sâu','Phân tích tương quan Pearson'],1,'Phân nhóm ngẫu nhiên loại bỏ phần lớn ảnh hưởng của các biến gây nhiễu.']],
+td:[
+['Thang đo Likert 5 điểm thường được dùng để đo điều gì?',['Doanh thu của doanh nghiệp','Mức độ đồng ý với một phát biểu về thái độ hoặc nhận thức','Số lần mua hàng','Độ tuổi chính xác'],1,'Ví dụ: 1 là Hoàn toàn không đồng ý, 5 là Hoàn toàn đồng ý.'],
+['Câu hỏi nào mắc lỗi dẫn dắt?',['Bạn đánh giá thế nào về tốc độ giao hàng?','Bạn có đồng ý rằng dịch vụ tuyệt vời của chúng tôi xứng đáng 5 sao không?','Bạn mua hàng online bao nhiêu lần mỗi tháng?','Thu nhập hàng tháng của bạn thuộc nhóm nào?'],1,'Từ “tuyệt vời” và “xứng đáng 5 sao” gợi ý sẵn câu trả lời, làm sai lệch dữ liệu.'],
+['“Giá cả và chất lượng của sản phẩm X có hợp lý không?” Câu hỏi này mắc lỗi gì?',['Câu hỏi dẫn dắt','Câu hỏi kép (hỏi hai ý trong một câu)','Câu hỏi quá nhạy cảm','Không có lỗi'],1,'Người trả lời có thể thấy giá hợp lý nhưng chất lượng thì không. Cần tách thành hai câu.'],
+['Mục đích của khảo sát thử (pilot test) là gì?',['Thay thế cho khảo sát chính thức','Phát hiện câu hỏi khó hiểu, ước tính thời gian trả lời, kiểm tra sơ bộ độ tin cậy','Tăng cỡ mẫu','Chọn ra kết quả đẹp nhất'],1,'Thường thử trên khoảng 30 đến 50 người thuộc tổng thể trước khi khảo sát chính thức.'],
+['Biến “giới tính” thuộc loại thang đo nào?',['Định danh (nominal)','Thứ bậc (ordinal)','Khoảng (interval)','Tỷ lệ (ratio)'],0,'Các giá trị chỉ dùng để phân loại, không có thứ tự hơn kém.'],
+['Câu hỏi “Thu nhập: dưới 10 triệu, 10 đến 20 triệu, trên 20 triệu” dùng thang đo nào?',['Định danh','Thứ bậc','Tỷ lệ','Khoảng'],1,'Các nhóm có thứ tự nhưng khoảng cách giữa các nhóm không bằng nhau, nên là thang thứ bậc.'],
+['Khi kế thừa một thang đo bằng tiếng Anh, bước nào cần làm?',['Dịch bằng phần mềm rồi dùng ngay','Dịch xuôi, dịch ngược (back-translation) và hiệu chỉnh qua ý kiến chuyên gia hoặc thảo luận nhóm','Giữ nguyên tiếng Anh','Tự viết lại câu hỏi mới hoàn toàn'],1,'Bước này bảo đảm thang đo giữ đúng nghĩa và phù hợp bối cảnh Việt Nam.'],
+['Bảng hỏi có biến quan sát đảo nghĩa (ví dụ “Tôi KHÔNG tin tưởng ứng dụng này”). Cần làm gì trước khi phân tích?',['Xóa luôn biến đó','Mã hóa ngược điểm của biến đó trước khi tính Cronbach’s Alpha và EFA','Giữ nguyên điểm','Nhân đôi điểm'],1,'Nếu không mã hóa ngược, tương quan biến tổng sẽ âm và làm Alpha giảm mạnh.']],
+mau:[
+['Bảng hỏi có 30 biến quan sát. Theo tỷ lệ 5:1 của Hair và cộng sự, cỡ mẫu tối thiểu cho EFA là bao nhiêu?',['30','100','150','300'],2,'30 × 5 = 150. Tỷ lệ 10:1 (300 mẫu) được xem là tốt hơn.'],
+['Theo Tabachnick và Fidell, cỡ mẫu tối thiểu cho hồi quy là n ≥ 50 + 8m (m là số biến độc lập). Với 6 biến độc lập, n tối thiểu là?',['56','98','106','150'],1,'50 + 8 × 6 = 98.'],
+['Chọn mẫu thuận tiện thuộc nhóm nào và có hạn chế gì?',['Xác suất, không có hạn chế','Phi xác suất, hạn chế khả năng khái quát cho tổng thể','Xác suất, tốn kém','Phi xác suất, không dùng được cho luận văn'],1,'Rất phổ biến ở luận văn nhưng phải nêu rõ trong phần hạn chế.'],
+['Chia khách hàng theo hạng thẻ (chuẩn, vàng, bạch kim) rồi chọn ngẫu nhiên trong từng nhóm. Đây là kỹ thuật chọn mẫu nào?',['Ngẫu nhiên đơn giản','Phân tầng','Theo cụm','Quả cầu tuyết'],1,'Chọn mẫu phân tầng bảo đảm mỗi nhóm quan trọng đều có mặt trong mẫu.'],
+['Kỹ thuật “quả cầu tuyết” phù hợp nhất khi nào?',['Tổng thể có danh sách đầy đủ','Đối tượng khó tiếp cận, ví dụ nhà đầu tư lớn hoặc nhà sáng lập startup','Cần mẫu đại diện tuyệt đối','Khảo sát sinh viên trong lớp'],1,'Người tham gia giới thiệu thêm người khác có cùng đặc điểm.'],
+['Khảo sát online thu 500 phiếu, trong đó 80 phiếu chọn cùng một mức cho mọi câu và hoàn thành trong 2 phút. Nên xử lý thế nào?',['Giữ lại cho đủ mẫu','Loại khỏi dữ liệu như phiếu không hợp lệ và báo cáo số phiếu bị loại','Sửa câu trả lời cho hợp lý','Nhân bản phiếu tốt để bù'],1,'Đây là trả lời theo quán tính (straight-lining). Sửa hay tạo dữ liệu là vi phạm đạo đức nghiên cứu.'],
+['Câu hỏi gạn lọc (screening question) ở đầu bảng hỏi dùng để làm gì?',['Làm bảng hỏi dài hơn','Loại người không thuộc tổng thể nghiên cứu, ví dụ người chưa từng dùng ví điện tử','Hỏi thông tin cá nhân','Kiểm tra độ tin cậy'],1,'Bảo đảm người trả lời có trải nghiệm liên quan để đánh giá các phát biểu.']],
+pt:[
+['Hệ số Cronbach’s Alpha của một thang đo thường được chấp nhận từ mức nào?',['0,3','0,5','0,7 (có thể 0,6 với thang đo mới)','0,95 trở lên'],2,'Kèm theo đó, tương quan biến tổng của từng biến quan sát nên từ 0,3 trở lên. Alpha quá cao (trên 0,95) có thể do các câu hỏi trùng ý.'],
+['Trong EFA, KMO = 0,82 và kiểm định Bartlett có Sig. = 0,000. Kết luận?',['Dữ liệu không phù hợp để phân tích nhân tố','Dữ liệu phù hợp để phân tích nhân tố','Mô hình có đa cộng tuyến','Thang đo không đạt độ tin cậy'],1,'KMO từ 0,5 trở lên và Bartlett có ý nghĩa (Sig. < 0,05) cho thấy các biến có tương quan đủ để rút nhân tố.'],
+['Trong EFA, hệ số tải nhân tố (factor loading) thường cần đạt từ bao nhiêu để có ý nghĩa thực tiễn?',['0,1','0,3','0,5','0,9'],2,'Theo Hair và cộng sự, 0,5 là mức có ý nghĩa thực tiễn. Tổng phương sai trích nên từ 50% trở lên.'],
+['Bộ chỉ số CFA nào cho thấy mô hình phù hợp tốt với dữ liệu?',['CFI = 0,95; RMSEA = 0,05','CFI = 0,70; RMSEA = 0,15','CFI = 0,85; RMSEA = 0,12','Chi-square/df = 8'],0,'Ngưỡng thường dùng: CFI, TLI từ 0,9; RMSEA dưới 0,08; Chi-square/df dưới 3.'],
+['Kết quả hồi quy có một biến với VIF = 12. Điều này gợi ý gì?',['Mô hình rất tốt','Đa cộng tuyến nghiêm trọng','Phần dư phân phối chuẩn','Không có tự tương quan'],1,'VIF trên 10 là dấu hiệu đa cộng tuyến nghiêm trọng; nhiều tác giả khuyến nghị VIF dưới 5, thậm chí dưới 3.'],
+['SEM cho kết quả “Niềm tin → Ý định mua” có β = 0,35 và p = 0,002. Diễn giải đúng là?',['Không có ý nghĩa thống kê','Tác động cùng chiều, có ý nghĩa ở mức 5%, giả thuyết được ủng hộ','Tác động ngược chiều','Niềm tin giải thích 35% ý định mua'],1,'p < 0,05 nên có ý nghĩa. β là hệ số chuẩn hóa, không phải tỷ lệ phần trăm giải thích (đó là R²).'],
+['R² hiệu chỉnh = 0,62 trong mô hình hồi quy có nghĩa là gì?',['62% mẫu trả lời đồng ý','Các biến độc lập trong mô hình giải thích được khoảng 62% sự biến thiên của biến phụ thuộc','Mô hình đúng 62% các trường hợp','Hệ số tương quan giữa hai biến là 0,62'],1,'R² hiệu chỉnh đã điều chỉnh theo số biến độc lập và cỡ mẫu.'],
+['Dữ liệu của 30 ngân hàng trong 10 năm là dữ liệu bảng. Kiểm định nào dùng để chọn giữa mô hình tác động cố định (FEM) và ngẫu nhiên (REM)?',['Kiểm định Hausman','Kiểm định Cronbach','Kiểm định KMO','Kiểm định Levene'],0,'Hausman có Sig. < 0,05 thì chọn FEM, ngược lại chọn REM. Chọn giữa Pooled OLS và REM dùng kiểm định Breusch–Pagan LM.'],
+['Trong CFA hoặc PLS-SEM, phương sai trung bình được trích AVE ≥ 0,5 là bằng chứng của điều gì?',['Giá trị hội tụ','Giá trị phân biệt','Đa cộng tuyến','Độ phù hợp mô hình'],0,'Giá trị phân biệt kiểm tra bằng tiêu chí Fornell–Larcker hoặc HTMT (thường dưới 0,85 hoặc 0,9).'],
+['Muốn kiểm định ý định mua có khác nhau giữa 3 nhóm thu nhập hay không, dùng kỹ thuật nào?',['Independent samples t-test','One-way ANOVA','Cronbach’s Alpha','EFA'],1,'T-test so sánh 2 nhóm (ví dụ nam và nữ); ANOVA so sánh từ 3 nhóm trở lên.']],
+vt:[
+['Theo APA 7, trích dẫn trong bài cho một tác phẩm có từ 3 tác giả trở lên viết thế nào?',['Liệt kê đủ tên tất cả tác giả ở lần đầu','Tên tác giả đầu + “và cộng sự” (et al.) ngay từ lần trích dẫn đầu tiên','Chỉ ghi năm','Chỉ ghi tên tạp chí'],1,'Ví dụ: (Nguyễn và cộng sự, 2024) hoặc (Smith et al., 2023). Danh mục tài liệu tham khảo vẫn ghi tới 20 tác giả.'],
+['Diễn đạt lại ý tưởng của tác giả khác bằng lời của mình nhưng không ghi nguồn có phải đạo văn không?',['Không, vì đã viết lại bằng lời khác','Có, đạo văn ý tưởng vẫn là đạo văn','Chỉ đạo văn nếu trùng trên 30%','Chỉ đạo văn nếu là sách'],1,'Paraphrase vẫn phải trích nguồn. Phần mềm kiểm tra trùng lặp không phát hiện hết, nhưng hội đồng thì có thể.'],
+['Phần hàm ý quản trị nên được viết như thế nào?',['Đề xuất chung chung cho mọi doanh nghiệp','Đề xuất gắn trực tiếp với kết quả, ưu tiên nhân tố có tác động mạnh nhất, cụ thể và khả thi','Lặp lại kết quả hồi quy','Đề xuất cả những biến không có ý nghĩa thống kê như biến quan trọng nhất'],1,'Mỗi hàm ý cần chỉ ra nó dựa trên kết quả nào, ví dụ nhân tố có β lớn nhất được ưu tiên.'],
+['Phần hạn chế và hướng nghiên cứu tiếp theo nên nêu gì?',['Không cần, vì làm giảm giá trị luận văn','Các giới hạn thực sự như mẫu thuận tiện, phạm vi địa lý, dữ liệu cắt ngang, kèm hướng khắc phục','Lời xin lỗi hội đồng','Những lỗi chính tả còn sót'],1,'Nêu hạn chế trung thực là dấu hiệu của sự chặt chẽ khoa học.'],
+['Khi khảo sát người tham gia, yêu cầu đạo đức nào là bắt buộc?',['Bắt buộc mọi người phải trả lời','Đồng ý tham gia tự nguyện, được thông tin đầy đủ và bảo mật danh tính','Công bố tên người trả lời để minh bạch','Thưởng tiền cho mọi người'],1,'Người tham gia có quyền từ chối hoặc dừng bất cứ lúc nào; dữ liệu cá nhân phải được bảo mật.'],
+['Một giả thuyết bị bác bỏ. Học viên nên làm gì?',['Bỏ giả thuyết đó khỏi luận văn','Báo cáo trung thực, thảo luận nguyên nhân và so sánh với nghiên cứu trước','Điều chỉnh dữ liệu cho giả thuyết được chấp nhận','Đổi chiều giả thuyết cho khớp kết quả'],1,'Kết quả trái kỳ vọng vẫn có giá trị khoa học. Sửa dữ liệu là gian lận.'],
+['Phần tóm tắt (abstract) của luận văn thường gồm những gì?',['Toàn bộ bảng số liệu','Mục tiêu, phương pháp, kết quả chính và hàm ý','Lời cảm ơn','Danh mục tài liệu tham khảo'],1,'Tóm tắt thường 200 đến 300 từ, kèm 3 đến 5 từ khóa.'],
+['Đưa nguyên văn đoạn trong bài báo đã đăng của chính mình vào luận văn mà không trích dẫn gọi là gì?',['Không sao vì là của mình','Tự đạo văn (self-plagiarism)','Trích dẫn hợp lệ','Tái sử dụng dữ liệu'],1,'Vẫn phải trích dẫn công trình đã công bố của chính mình.']]};
+
+const CHANCE=[
+{t:'Bài báo của đội được nhận đăng ở hội thảo khoa học',e:'+20 điểm',pts:20},
+{t:'Máy hỏng, quên sao lưu file dữ liệu',e:'Lùi 2 ô',mv:-2},
+{t:'Đội nhận học bổng nghiên cứu của khoa',e:'+15 điểm',pts:15},
+{t:'Bảng hỏi được chia sẻ rộng, đủ mẫu sớm',e:'Tiến 2 ô',mv:2},
+{t:'Quên xin chấp thuận tham gia của người được khảo sát',e:'Mất lượt kế tiếp',skip:1},
+{t:'Tìm được một bài tổng quan hệ thống rất sát đề tài',e:'Tiến 1 ô',mv:1},
+{t:'Phản biện kín yêu cầu chỉnh sửa lớn',e:'Lùi 1 ô',mv:-1},
+{t:'GVHD hỏi nhanh',e:'Trả lời đúng +15 điểm, sai không mất gì',q:1}];
+const COL=['#2d5bd7','#e2731c','#178a4c','#c8325f','#7a4fd0','#0b8a9c'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
+
+let S,H=[],busy=false;
+const fresh=(n,names)=>({teams:Array.from({length:n},(_,i)=>({name:names?.[i]||`Đội ${i+1}`,pos:0,pts:0,skip:0})),turn:0,log:['Ván mới bắt đầu. Đội 1 đổ xúc xắc trước.'],used:{},die:1,win:-1,secs:45});
+const save=()=>{try{localStorage.setItem('htlv',JSON.stringify(S))}catch(e){}};
+const push=()=>{H.push(JSON.stringify(S));if(H.length>30)H.shift()};
+const log=m=>{S.log.unshift(m);S.log=S.log.slice(0,40)};
+const cur=()=>S.teams[S.turn];
+
+// ---- render
+function drawBoard(){
+ $('board').innerHTML=T.map((t,i)=>{
+  const r=Math.floor(i/6),c=r%2?5-i%6:i%6;
+  const cls=t.t==='adv'||t.t==='back'||t.t==='chance'?'ev':t.t==='chal'?'ch':t.t==='fin'?'fin':'';
+  const dir=i===FIN?'':(i%6===5?'↓':(r%2?'←':'→'));
+  const toks=S.teams.map((m,k)=>m.pos===i?`<span class="tok" style="background:${COL[k]}" title="${esc(m.name)}">${k+1}</span>`:'').join('');
+  const cap=t.t==='fin'?'<svg viewBox="0 0 40 30" aria-hidden="true"><path d="M20 2 38 10 20 18 2 10Z" fill="#141a2a"/><path d="M10 14v7c0 3 5 5 10 5s10-2 10-5v-7l-10 4.5Z" fill="#2b3346"/><path d="M34 11.5v10" stroke="#ffd84a" stroke-width="2"/><circle cx="34" cy="23" r="2" fill="#ffd84a"/></svg>':'';
+  return `<div class="tile ${cls}${S.teams[S.turn]?.pos===i&&S.win<0?' now':''}" style="grid-row:${r+1};grid-column:${c+1};${cls?'':`--c:${STG[t.s].c}`}">
+   <b>${i+1}</b><span>${t.n}</span><small>${t.t==='q'?CAT[t.c]:t.t==='chal'?'Thử thách':t.t==='fin'?'Đích':t.t==='start'?'Xuất phát':DESC[t.t]}</small>${cap}${dir&&!cap?`<i class="dir" aria-hidden="true">${dir}</i>`:''}<div class="toks">${toks}</div></div>`}).join('');
+}
+function drawDie(n){const P={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};$('die').innerHTML=Array.from({length:9},(_,i)=>`<i class="${P[n].includes(i)?'on':''}"></i>`).join('');$('die').setAttribute('aria-label','Xúc xắc: '+n)}
+function render(){
+ drawBoard();drawDie(S.die);
+ const t=cur();
+ $('who').textContent=S.win>=0?`${S.teams[S.win].name} thắng!`:t.name;
+ $('who').style.color=S.win>=0?COL[S.win]:COL[S.turn];
+ $('where').textContent=S.win>=0?'Bấm Ván mới để chơi tiếp':`Đang ở ô ${t.pos+1}: ${T[t.pos].n}${t.skip?' (mất lượt này)':''}`;
+ $('roll').disabled=busy||S.win>=0;
+ $('roll').textContent=t.skip&&S.win<0?'Bỏ qua lượt':'Đổ xúc xắc';
+ $('undo').disabled=busy||!H.length;
+ const order=S.teams.map((m,i)=>i);
+ $('score').innerHTML=order.map(i=>{const m=S.teams[i];return `<tr class="${i===S.turn&&S.win<0?'cur':''}"><td><span class="tok" style="background:${COL[i]};display:inline-grid;vertical-align:-5px;margin-right:6px">${i+1}</span>${esc(m.name)}</td><td>${m.pos+1}</td><td class="n">${m.pts}</td><td style="white-space:nowrap;text-align:right"><button class="pm" data-pm="${i},5" aria-label="Cộng 5 điểm cho ${esc(m.name)}">+</button> <button class="pm" data-pm="${i},-5" aria-label="Trừ 5 điểm của ${esc(m.name)}">−</button></td></tr>`}).join('');
+ $('log').innerHTML=S.log.slice(0,12).map(l=>`<li>${esc(l)}</li>`).join('');
+ $('secs').value=String(S.secs);$('nTeams').value=String(S.teams.length);
+ const nm=$('names');
+ if(nm.children.length!==S.teams.length)nm.innerHTML=S.teams.map((m,i)=>`<div class="tr"><span class="tok" style="background:${COL[i]}">${i+1}</span><input type="text" id="tn${i}" aria-label="Tên đội ${i+1}" value="${esc(m.name)}"></div>`).join('');
+ save();
+}
+
+// ---- questions
+function pick(cat){
+ const pool=Q[cat];let u=S.used[cat]||[];
+ if(u.length>=pool.length)u=[];
+ const free=pool.map((_,i)=>i).filter(i=>!u.includes(i));
+ const k=free[Math.floor(Math.random()*free.length)];
+ S.used[cat]=[...u,k];return pool[k];
+}
+const anyCat=()=>{const ks=Object.keys(Q);return ks[Math.floor(Math.random()*ks.length)]};
+let tmr=null;
+function modal(head,small,color,html){$('mt').textContent=head;$('ms').textContent=small;$('mh').style.setProperty('--mc',color);$('mb').innerHTML=html;$('ov').classList.add('open');setTimeout(()=>$('mb').querySelector('button')?.focus(),30)}
+const close=()=>{$('ov').classList.remove('open');clearInterval(tmr)};
+function info(head,small,color,text){return new Promise(res=>{modal(head,small,color,`<p class="big">${text}</p><div class="mf"><button class="primary" id="ok">Tiếp tục</button></div>`);$('ok').onclick=()=>{close();res()}})}
+function ask(head,small,color,cat){return new Promise(res=>{
+ const [q,o0,a0,ex]=pick(cat);
+ const ord=[0,1,2,3].sort(()=>Math.random()-.5),o=ord.map(i=>o0[i]),a=ord.indexOf(a0);
+ modal(head,`${small} · ${CAT[cat]}`,color,`${S.secs?'<div class="timer"><div id="bar"></div></div>':''}<p class="q">${q}</p><div class="opts">${o.map((x,i)=>`<button class="opt" data-i="${i}"><em>${'ABCD'[i]}</em><span>${x}</span></button>`).join('')}</div><div class="fb" id="fb"></div><div class="mf" id="mf" hidden><button class="primary" id="ok">Tiếp tục</button></div>`);
+ let done=false;
+ const end=i=>{if(done)return;done=true;clearInterval(tmr);
+  const ok=i===a;
+  $('mb').querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j===a)b.classList.add('ok');else if(j===i)b.classList.add('bad')});
+  $('fb').innerHTML=`<strong style="color:${ok?'#178a4c':'#d33b3b'}">${ok?'Chính xác!':i<0?'Hết giờ!':'Chưa đúng.'} Đáp án ${'ABCD'[a]}.</strong>${ex}`;$('fb').classList.add('show');
+  $('mf').hidden=false;$('ok').focus();$('ok').onclick=()=>{close();res(ok)}};
+ $('mb').querySelectorAll('.opt').forEach(b=>b.onclick=()=>end(+b.dataset.i));
+ if(S.secs){let left=S.secs;const bar=$('bar');requestAnimationFrame(()=>bar.style.width='100%');tmr=setInterval(()=>{left--;bar.style.width=(left/S.secs*100)+'%';if(left<=0)end(-1)},1000)}
+ $('ov').onkeydown=e=>{const k='abcd1234'.indexOf(e.key.toLowerCase());if(k>=0&&!done)end(k%4)};
+})}
+
+async function walk(t,to){
+ const step=to>t.pos?1:-1;
+ while(t.pos!==to){t.pos+=step;drawBoard();await sleep(170)}
+}
+
+async function resolve(t,from){
+ const tile=T[t.pos],col=tile.t==='q'?STG[tile.s].c:tile.t==='chal'?'#1d2433':tile.t==='fin'?'#d94a2a':'#b98900';
+ const where=`Ô ${t.pos+1}`;
+ if(tile.t==='q'){
+  const ok=await ask(tile.n,where,col,tile.c);
+  if(ok){t.pts+=10;log(`${t.name} trả lời đúng ở ô ${t.pos+1}, +10 điểm.`)}
+  else{log(`${t.name} trả lời sai ở ô ${t.pos+1}, quay về ô ${from+1}.`);render();await walk(t,from)}
+ }else if(tile.t==='adv'){
+  await info(tile.n,where,col,'Giảng viên hướng dẫn góp ý đúng trọng tâm, đề tài rõ hướng hơn. Tiến thêm 2 ô.');
+  await walk(t,Math.min(FIN-1,t.pos+tile.v));log(`${t.name} được GVHD góp ý, tiến 2 ô.`);
+ }else if(tile.t==='back'){
+  await info(tile.n,where,col,'Phát hiện nhiều phiếu thiếu dữ liệu và trả lời theo quán tính, phải khảo sát bổ sung. Lùi 3 ô.');
+  await walk(t,Math.max(0,t.pos-tile.v));log(`${t.name} gặp dữ liệu lỗi, lùi 3 ô.`);
+ }else if(tile.t==='chance'){
+  const c=CHANCE[Math.floor(Math.random()*CHANCE.length)];
+  await info('Thẻ cơ hội',where,col,`${c.t}.<br><strong>${c.e}</strong>`);
+  if(c.pts){t.pts+=c.pts}
+  if(c.mv){await walk(t,Math.max(0,Math.min(FIN-1,t.pos+c.mv)))}
+  if(c.skip){t.skip=1}
+  if(c.q){const ok=await ask('GVHD hỏi nhanh',where,col,anyCat());if(ok)t.pts+=15;log(`${t.name} ${ok?'trả lời đúng câu hỏi nhanh, +15 điểm':'trả lời sai câu hỏi nhanh'}.`)}
+  else log(`${t.name} rút thẻ cơ hội: ${c.e}.`);
+ }else if(tile.t==='chal'){
+  const cat=tile.c||anyCat();
+  const ok=await ask(tile.n,`${where} · Thử thách`,col,cat);
+  if(ok){t.pts+=20;log(`${t.name} vượt qua ${tile.n.toLowerCase()}, +20 điểm.`)}
+  else{log(`${t.name} chưa qua ${tile.n.toLowerCase()}, lùi ${tile.v} ô.`);render();await walk(t,Math.max(0,t.pos-tile.v))}
+ }else if(tile.t==='fin'){
+  await info('Bảo vệ luận văn',where,col,`Hội đồng sẽ hỏi tối đa 3 câu từ mọi chương. ${esc(t.name)} cần trả lời đúng 2 câu để bảo vệ thành công.`);
+  let r=0,w=0;
+  while(r<2&&w<2){const ok=await ask(`Câu hỏi bảo vệ ${r+w+1}`,`Đúng ${r}, sai ${w}`,col,anyCat());ok?r++:w++}
+  if(r>=2){t.pts+=50;S.win=S.turn;log(`${t.name} bảo vệ thành công, +50 điểm và thắng ván!`);
+   const rank=S.teams.map((m,i)=>({m,i})).sort((a,b)=>(b.i===S.win)-(a.i===S.win)||b.m.pos-a.m.pos||b.m.pts-a.m.pts);
+   await info('Bảo vệ thành công!','Kết quả chung cuộc','#178a4c',`<ol style="margin:0;padding-left:22px">${rank.map(x=>`<li><strong style="color:${COL[x.i]}">${esc(x.m.name)}</strong>: ô ${x.m.pos+1}, ${x.m.pts} điểm</li>`).join('')}</ol>`);
+  }else{log(`${t.name} chưa bảo vệ thành công, lùi 3 ô để chỉnh sửa.`);render();await walk(t,FIN-3)}
+ }
+}
+
+async function roll(){
+ if(busy||S.win>=0)return;
+ busy=true;push();
+ const t=cur();
+ if(t.skip){t.skip=0;log(`${t.name} mất lượt.`);next();busy=false;render();return}
+ render();
+ const d=1+Math.floor(Math.random()*6);
+ if(!RM)for(let i=0;i<8;i++){drawDie(1+Math.floor(Math.random()*6));await sleep(60)}
+ S.die=d;drawDie(d);
+ const from=t.pos;
+ log(`${t.name} đổ được ${d}.`);
+ await walk(t,Math.min(FIN,from+d));
+ render();
+ await resolve(t,from);
+ if(S.win<0)next();
+ busy=false;render();
+}
+function next(){S.turn=(S.turn+1)%S.teams.length}
+
+// ---- static sections
+function statics(){
+ $('legend').innerHTML=STG.map((s,i)=>`<span><i style="background:${s.c}"></i>${s.n}</span>`).join('')+'<span><i style="background:var(--ev)"></i>Sự kiện</span><span><i style="background:var(--ch)"></i>Thử thách</span>';
+ $('flow').innerHTML=STG.map(s=>`<span style="background:${s.c}">${s.n}</span>`).join('');
+ const sp=[
+  ['adv','#b98900','Gặp GVHD góp ý (ô 4)','Tiến thêm 2 ô, không phải trả lời.'],
+  ['back','#b98900','Dữ liệu bị lỗi (ô 19)','Lùi 3 ô vì phải khảo sát bổ sung.'],
+  ['chance','#b98900','Thẻ cơ hội (ô 8, 16, 23)','Rút ngẫu nhiên: được điểm, tiến, lùi, mất lượt hoặc câu hỏi nhanh +15.'],
+  ['chal','#1d2433','Hội đồng duyệt đề cương (ô 12)','Câu hỏi bất kỳ chương. Đúng +20, sai lùi 3 ô.'],
+  ['chal','#1d2433','Kiểm tra trùng lặp (ô 26)','Câu hỏi về trích dẫn và đạo đức. Đúng +20, sai lùi 2 ô.'],
+  ['chal','#1d2433','Hội đồng chất vấn (ô 29)','Câu hỏi bất kỳ chương. Đúng +20, sai lùi 4 ô.'],
+  ['fin','#d94a2a','Bảo vệ luận văn (ô 30)','Đúng 2 trên tối đa 3 câu là thắng, +50 điểm. Sai 2 câu lùi 3 ô.']];
+ $('special').innerHTML=sp.map(x=>`<div><b style="background:${x[1]}">${x[2].match(/\d+/g).slice(-1)}</b><p><strong>${x[2]}</strong><br>${x[3]}</p></div>`).join('');
+ document.querySelector('#map tbody').innerHTML=T.map((t,i)=>`<tr><td>${i+1}</td><td>${t.n}</td><td>${STG[t.s].n}</td><td>${sub(t)}</td></tr>`).join('');
+ let n=0;
+ $('bank').innerHTML=Object.keys(Q).map(k=>`<h3>${CAT[k]} (${Q[k].length} câu)</h3>`+Q[k].map(([q,o,a,ex])=>`<details><summary>Câu ${++n}. ${q}</summary><ol type="A">${o.map((x,i)=>`<li class="${i===a?'r':''}">${x}</li>`).join('')}</ol><p class="ex">${ex}</p></details>`).join('')).join('');
+ addEventListener('claude:export',e=>{let i=0;const rows=[];for(const k in Q)for(const [q,o,a,ex] of Q[k])rows.push({'Câu':String(++i),'Chương':CAT[k],'Câu hỏi':q,'A':o[0],'B':o[1],'C':o[2],'D':o[3],'Đáp án':'ABCD'[a],'Giải thích':ex});e.detail.setRows('#bank',rows)});
+}
+
+// ---- events
+$('roll').onclick=roll;
+$('undo').onclick=()=>{if(busy||!H.length)return;S=JSON.parse(H.pop());render()};
+$('new').onclick=()=>{if(busy)return;push();const names=S.teams.map(m=>m.name),secs=S.secs;S=fresh(S.teams.length,names);S.secs=secs;render()};
+$('nTeams').onchange=e=>{push();const names=S.teams.map(m=>m.name),secs=S.secs;S=fresh(+e.target.value,names);S.secs=secs;$('names').innerHTML='';render()};
+$('secs').onchange=e=>{S.secs=+e.target.value;render()};
+$('names').addEventListener('input',e=>{const i=+e.target.id.slice(2);if(S.teams[i]){S.teams[i].name=e.target.value.trim()||`Đội ${i+1}`;const keep=document.activeElement;drawBoard();$('who').textContent=S.win>=0?S.teams[S.win].name+' thắng!':cur().name;$('score').innerHTML='';render();keep?.focus()}});
+$('score').addEventListener('click',e=>{const b=e.target.closest('[data-pm]');if(!b)return;const [i,v]=b.dataset.pm.split(',').map(Number);push();S.teams[i].pts+=v;log(`Quản trò ${v>0?'cộng':'trừ'} 5 điểm cho ${S.teams[i].name}.`);render()});
+addEventListener('keydown',e=>{if(e.key===' '&&!$('ov').classList.contains('open')&&!/INPUT|SELECT|BUTTON|SUMMARY/.test(document.activeElement.tagName)){e.preventDefault();roll()}});
+
+function start(d){
+ let s=d&&d.teams?d:null;
+ if(!s){try{s=JSON.parse(localStorage.getItem('htlv'))}catch(e){}}
+ S=s&&s.teams?s:fresh(4);
+ statics();render();
+ window.claude?.hot?.snapshot?.(()=>S);
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
