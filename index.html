@@ -61,11 +61,10 @@ nav a:hover{background:rgba(255,255,255,.24)}
 #pawns{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d}
 .pawn{position:absolute;width:0;height:0;transition:left .16s ease-out,top .16s ease-out;transform-style:preserve-3d}
 .shd{position:absolute;width:5.4cqi;height:2.6cqi;left:-2.7cqi;top:-1.3cqi;border-radius:50%;background:rgba(10,15,40,.38)}
-.pawn.cur .shd{background:var(--acc);box-shadow:0 0 0 .6cqi rgba(255,107,74,.35);animation:pulse 1.2s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 1.4cqi rgba(255,107,74,0)}}
+.pawn.cur .shd{background:var(--acc);box-shadow:0 0 0 .6cqi rgba(255,107,74,.35)}
 .fig{position:absolute;left:-3.2cqi;bottom:0;width:6.4cqi;height:10cqi;transform-origin:50% 100%;transform:rotateX(-34deg)}
 .pawn.cur .fig{left:-4cqi;width:8cqi;height:12.5cqi}
-.fig svg{width:100%;height:100%;display:block;filter:drop-shadow(0 .3cqi 0 rgba(0,0,0,.25))}
+.fig svg{width:100%;height:100%;display:block}
 .hop .fig svg{animation:hop .17s ease-out}
 @keyframes hop{50%{transform:translateY(-35%)}}
 #center{grid-area:2/2/9/9;position:relative;display:grid;place-items:center;align-content:center;gap:2cqi;padding:3cqi;background:var(--mid);border:1px solid var(--edge);overflow:hidden}
