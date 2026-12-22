@@ -4,16 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hành trình luận văn</title>
-<meta name="claude:search" content="Game cờ bàn ôn tập môn Phương pháp nghiên cứu khoa học cho học viên cao học, chơi theo đội trên một màn hình chiếu. Các đội đổ xúc xắc, đi vòng quanh bàn cờ vuông 32 ô từ nhận đề tài tới bảo vệ luận văn, trả lời câu hỏi trắc nghiệm về đề tài, lý thuyết, giả thuyết, chọn mẫu, thang đo, EFA, CFA, SEM, trích dẫn. Có ô sự kiện, thẻ cơ hội, bảng điểm, luật chơi và ngân hàng câu hỏi có đáp án. Mở đầu bằng màn hình chọn số đội; luật chơi và câu hỏi ở trang riêng. Bàn cờ vuông có ô chạy vòng quanh, bàn nghiêng 3D với nhân vật đội đội mũ tốt nghiệp nhảy từng ô, giống các trò cờ bàn gia đình kết hợp đố vui.">
+<meta name="claude:search" content="Game cờ bàn ôn tập môn Phương pháp nghiên cứu khoa học cho học viên cao học, chơi theo đội trên một màn hình chiếu. Các đội đổ xúc xắc, đi vòng quanh bàn cờ vuông 32 ô từ nhận đề tài tới bảo vệ luận văn, trả lời câu hỏi trắc nghiệm về đề tài, lý thuyết, giả thuyết, chọn mẫu, thang đo, EFA, CFA, SEM, trích dẫn. Có ô sự kiện, thẻ cơ hội, bảng điểm, luật chơi và ngân hàng câu hỏi có đáp án. Mở đầu bằng màn hình chọn số đội; luật chơi và câu hỏi ở trang riêng. Bàn cờ vuông có ô chạy vòng quanh, bàn nghiêng 3D trên nền trời xanh, sân cỏ và khu đại học hoạt hình, với nhân vật đội đội mũ tốt nghiệp nhảy từng ô, giống các trò cờ bàn gia đình kết hợp đố vui.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--tb:light-dark(#ffffff,#1a2134);--edge:light-dark(#141a2a,#7d89aa);--mid:light-dark(#dbe5ff,#141c33);
---bg:light-dark(#ffffff,#0f1422);--ink:light-dark(#141a2a,#eef1fa);--mut:light-dark(#566079,#a7b0c8);
---band:light-dark(#2443b8,#182c80);--acc:#ff6b4a;--line:light-dark(#dfe3ee,#283150);--panel:light-dark(#f3f5fb,#161d31);
---s0:#2d5bd7;--s1:#0b8a9c;--s2:#e2731c;--s3:#c8325f;--s4:#4b46b8;--ev:#f6c433;--ch:light-dark(#1d2433,#e9ecf6)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--tb:#fffdf6;--edge:#2a2f45;--mid:#dff4ff;
+--bg:#ffffff;--ink:#1b2033;--mut:#5b6480;--band:#1f7ae0;--acc:#ff6b3d;--line:#e2e7f2;--panel:#ffffff;
+--s0:#2f7cf6;--s1:#10b3c8;--s2:#ff8a1f;--s3:#ff4d8d;--s4:#8a5cf6;--ev:#ffd23f;--ch:#2a2f45}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
@@ -34,7 +32,7 @@ nav a:hover{background:rgba(255,255,255,.24)}
 #game{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start;max-width:1400px}
 @media(max-width:980px){#game{grid-template-columns:minmax(0,1fr)}}
 .stage{perspective:1700px;perspective-origin:50% 40%;padding:0 0 2vw}
-.board{position:relative;transform:rotateX(28deg);transform-origin:50% 55%;transform-style:preserve-3d;container-type:inline-size;display:grid;grid-template-columns:1.5fr repeat(7,minmax(0,1fr)) 1.5fr;grid-template-rows:1.5fr repeat(7,minmax(0,1fr)) 1.5fr;aspect-ratio:1;width:100%;max-width:calc(100dvh - 190px);margin:-3vh auto 0;background:var(--tb);border:3px solid var(--edge);box-shadow:0 1.1cqi 0 #1c2f86,0 2.6cqi 4cqi rgba(10,20,60,.3)}
+.board{position:relative;transform:rotateX(28deg);transform-origin:50% 55%;transform-style:preserve-3d;container-type:inline-size;display:grid;grid-template-columns:1.5fr repeat(7,minmax(0,1fr)) 1.5fr;grid-template-rows:1.5fr repeat(7,minmax(0,1fr)) 1.5fr;aspect-ratio:1;width:100%;max-width:calc(100dvh - 190px);margin:-3vh auto 0;background:var(--tb);border:3px solid var(--edge);box-shadow:0 1.1cqi 0 #c98a3c,0 2.6cqi 4cqi rgba(20,60,20,.35)}
 .tile{--c:var(--s0);position:relative;background:var(--tb);border:1px solid var(--edge);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.4cqi;padding:.8cqi;overflow:hidden}
 .tile::before{content:'';position:absolute;background:var(--c)}
 .s-b::before{left:0;right:0;top:0;height:22%}.s-b{padding-top:3.2cqi}
@@ -50,12 +48,15 @@ nav a:hover{background:rgba(255,255,255,.24)}
 .tile .ico{display:block;width:4.6cqi;height:4.6cqi}
 .tile .ico svg{width:100%;height:100%}
 .k-chance{background:#fff3c4}.k-adv{background:#dcf3e6}.k-back{background:#ffe0dc}
-.k-chal{background:#1d2433;color:#fff}.k-chal b{color:#c7cee0}
-.k-start{background:#e3ebff}.k-fin{background:var(--acc);color:#fff}.k-fin b{color:#fff}
+.k-chal{background:#2a2f45;color:#fff}.k-chal b{color:#c7cee0}
+.k-start{background:#d8ecff}.k-fin{background:var(--acc);color:#fff}.k-fin b{color:#fff}
 .s-l:not(.s-k) .ico,.s-r:not(.s-k) .ico{display:none}.s-k span{font-size:max(10px,1.8cqi)}.s-k .ico{width:5.6cqi;height:5.6cqi}
 :root[data-theme=dark] .k-chance,:root[data-theme=dark] .k-adv,:root[data-theme=dark] .k-back,:root[data-theme=dark] .k-start{color:#141a2a}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.k-chance,.k-adv,.k-back,.k-start){color:#141a2a}:root:not([data-theme=light]) :is(.k-chance,.k-adv,.k-back,.k-start) b{color:#4a5470}}
-.tile.now{outline:.6cqi solid var(--acc);outline-offset:-.6cqi;z-index:1;background:color-mix(in srgb,var(--acc) 22%,var(--tb))}
+.tile.now{z-index:1;background:#fff3a6;box-shadow:inset 0 0 0 .7cqi #ffb800,0 0 3cqi 1cqi rgba(255,210,40,.95)}
+.tile.now span,.tile.now b{color:#1b2033}
+.tile.lit{animation:lit .5s ease-out}
+@keyframes lit{0%{background:#fff3a6;box-shadow:inset 0 0 0 .7cqi #ffb800}}
 .toks{position:absolute;inset:auto 2px 2px 2px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px;z-index:2}
 .tok{width:max(14px,2.8cqi);height:max(14px,2.8cqi);border-radius:50%;display:grid;place-items:center;font-size:max(9px,1.5cqi);font-weight:800;color:#fff;border:2px solid #fff;box-shadow:0 2px 3px rgba(0,0,0,.4)}
 #pawns{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d}
@@ -67,18 +68,18 @@ nav a:hover{background:rgba(255,255,255,.24)}
 .fig svg{width:100%;height:100%;display:block}
 .hop .fig svg{animation:hop .17s ease-out}
 @keyframes hop{50%{transform:translateY(-35%)}}
-#center{grid-area:2/2/9/9;position:relative;display:grid;place-items:center;align-content:center;gap:2cqi;padding:3cqi;background:var(--mid);border:1px solid var(--edge);overflow:hidden}
-.logo{font-weight:800;font-size:8cqi;line-height:.95;text-align:center;color:#fff;background:var(--band);padding:1.6cqi 3.4cqi 2cqi;border-radius:2cqi;box-shadow:0 1cqi 0 #141a2a}
+#center{grid-area:2/2/9/9;position:relative;background-image:radial-gradient(circle at 50% 45%,#fff 0,transparent 60%);display:grid;place-items:center;align-content:center;gap:2cqi;padding:3cqi;background:var(--mid);border:1px solid var(--edge);overflow:hidden}
+.logo{font-weight:800;font-size:8cqi;line-height:.95;text-align:center;color:var(--ink);background:var(--ev);padding:1.6cqi 3.4cqi 2cqi;border-radius:2cqi;box-shadow:0 1cqi 0 #141a2a}
 .deck{position:absolute;width:12cqi;height:15cqi;border:.5cqi dashed var(--edge);border-radius:1.4cqi;display:grid;place-items:center;font-weight:800;font-size:max(10px,1.7cqi);color:var(--ink);background:color-mix(in srgb,var(--bg) 70%,transparent)}
 .dk1{left:3cqi;bottom:4cqi;transform:rotate(-8deg)}.dk2{right:3cqi;bottom:4cqi;transform:rotate(8deg)}.deck span{padding:0 .6cqi;line-height:1.15}
 .dk1 span::before{content:'';display:block;width:3.6cqi;height:3.6cqi;margin:0 auto .4cqi;border-radius:50%;background:var(--ev)}
 .dk2 span::before{content:'';display:block;width:3.6cqi;height:3.6cqi;margin:0 auto .4cqi;border-radius:50%;background:#1d2433}
 .turnbox .row{margin-top:10px}.turnbox .row button{flex:1;min-height:40px;padding:6px 8px;font-size:15px}
-@media(max-width:700px){.board .tile span{display:none}.tile b{font-size:max(10px,2.4cqi);color:inherit}.k-q b{color:var(--ink)}.deck{display:none}.logo{font-size:8cqi}.board{transform:rotateX(22deg)}.tile .ico{width:5.4cqi;height:5.4cqi}}
+@media(max-width:700px){.stage{padding-top:14px}.board{margin-top:0}.board .tile span{display:none}.tile b{font-size:max(10px,2.4cqi);color:inherit}.k-q b{color:var(--ink)}.deck{display:none}.logo{font-size:8cqi}.board{transform:rotateX(22deg)}.tile .ico{width:5.4cqi;height:5.4cqi}}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:var(--mut)}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
 aside{display:grid;gap:14px}
-.card{background:var(--panel);border-radius:16px;padding:16px}
+.card{background:rgba(255,255,255,.94);border-radius:18px;padding:16px;box-shadow:0 6px 20px rgba(20,60,120,.16)}
 .turn{display:flex;align-items:center;gap:14px}
 .turn .who{flex:1}
 .turn .who small{display:block;color:var(--mut);font-size:13px}
@@ -155,22 +156,25 @@ section h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:14px}
 .note{font-size:14px;color:var(--mut)}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 .view{display:none}.view.on{display:block}
-#home.on{display:block;background:var(--band);color:#fff;min-height:100vh;min-height:100dvh}
+#home.on{display:block;min-height:100vh;min-height:100dvh}
+#scene{position:fixed;inset:0;z-index:-1;background:linear-gradient(#58c4ff,#bfeaff 55%,#8bd46a 55%)}
+#scene svg{width:100%;height:100%;display:block}
+#v-cau.on,#v-luat.on{background:var(--bg)}
 .hero{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;overflow:hidden;max-width:1300px;margin:0 auto}
 .art{width:100%;height:auto;max-height:46vh;display:block;margin-top:12px}
-.hc{padding:8px max(6vw,20px) 32px}
+.hc{margin:12px max(4vw,16px) 32px;padding:clamp(20px,4vw,36px);background:rgba(255,255,255,.95);border-radius:24px;box-shadow:0 10px 30px rgba(20,60,120,.2);color:var(--ink)}
 @media(min-width:900px){.hero{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center}.art{order:2;max-height:80vh}.hc{order:1}}
 .hc h1{font-size:clamp(44px,9vw,84px);font-weight:800;line-height:1}
-.hc p{font-size:clamp(17px,2.4vw,21px);margin:12px 0 22px;opacity:.9}
+.hc h1{color:var(--band)}.hc p{font-size:clamp(17px,2.4vw,21px);margin:12px 0 22px;color:var(--mut)}
 .pick{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .pick span{font-weight:700}
 #pick{display:flex;gap:6px}
-#pick button{width:48px;background:rgba(255,255,255,.15);color:#fff;font-size:18px}
-#pick button[aria-pressed=true]{background:#fff;color:var(--band)}
+#pick button{width:48px;background:#eaf3ff;color:var(--ink);font-size:18px}
+#pick button[aria-pressed=true]{background:var(--band);color:#fff}
 .go{background:var(--acc);color:#fff;font-size:22px;min-height:60px;padding:0 44px;border-radius:16px;box-shadow:0 6px 0 #c94327}
 .go:active{transform:translateY(3px);box-shadow:0 3px 0 #c94327}
 .links{display:flex;gap:18px;margin-top:22px}
-.links a{color:#fff;font-weight:700;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.links a{color:var(--band);font-weight:700;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
 .bar{display:flex;align-items:center;gap:14px;background:var(--band);color:#fff;padding:8px max(4vw,12px);position:sticky;top:0;z-index:5}
 .bar strong{flex:1;font-size:18px}
 .bar a{color:#fff;text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center;padding:0 6px}
@@ -180,6 +184,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 </style>
 </head>
 <body>
+<div id="scene" aria-hidden="true"></div>
 <section id="home" class="view">
  <div class="hero">
   <svg class="art" viewBox="0 0 800 520" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
@@ -533,7 +538,7 @@ function ask(head,small,color,cat){return new Promise(res=>{
 async function walk(t,to){
  const step=to>t.pos?1:-1;
  const e=$('pw'+S.teams.indexOf(t));
- while(t.pos!==to){t.pos+=step;drawBoard();if(e){e.classList.remove('hop');void e.offsetWidth;e.classList.add('hop')}await sleep(230)}
+ while(t.pos!==to){t.pos+=step;drawBoard();document.querySelectorAll('#board .tile')[t.pos]?.classList.add('lit');if(e){e.classList.remove('hop');void e.offsetWidth;e.classList.add('hop')}await sleep(230)}
 }
 
 async function resolve(t,from){
@@ -630,11 +635,31 @@ $('go').onclick=()=>{location.hash='choi'};
 const road=[[-10,470],[60,468],[130,455],[190,425],[240,385],[300,362],[360,368],[420,395],[480,410],[540,370],[575,310],[610,250],[650,200],[700,170]];
 $('road').innerHTML=road.map(([x,y],i)=>`<rect x="${x-24}" y="${y-24}" width="48" height="48" rx="11" fill="${['#2d5bd7','#0b8a9c','#e2731c','#c8325f','#f6c433','#4b46b8'][i%6]}" stroke="#fff" stroke-width="3"/>`).join('')+[[300,362,'#e2731c'],[480,410,'#178a4c'],[575,310,'#c8325f']].map(([x,y,c])=>`<circle cx="${x}" cy="${y-34}" r="15" fill="${c}" stroke="#fff" stroke-width="4"/>`).join('');
 
+function scene(){
+ const W=1600,H=900,G=520,rnd=(a=>()=>(a=(a*9301+49297)%233280)/233280)(7);
+ const cl=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#fff"><ellipse cx="0" cy="0" rx="60" ry="26"/><ellipse cx="-40" cy="10" rx="40" ry="20"/><ellipse cx="45" cy="10" rx="45" ry="20"/><ellipse cx="5" cy="-18" rx="34" ry="26"/></g>`;
+ const win=(x,y,w,hh,c)=>{let s='';for(let yy=y+16;yy<y+hh-14;yy+=26)for(let xx=x+12;xx<x+w-16;xx+=22)s+=`<rect x="${xx}" y="${yy}" width="10" height="14" rx="2" fill="${c}"/>`;return s};
+ const bl=(x,w,hh,c,roof)=>`<rect x="${x}" y="${G-hh}" width="${w}" height="${hh}" fill="${c}"/><rect x="${x+w-10}" y="${G-hh}" width="10" height="${hh}" fill="#000" opacity=".12"/>${roof?`<path d="M${x-6} ${G-hh}h${w+12}l-${(w+12)/2} -${roof}Z" fill="#e9553f"/>`:`<rect x="${x-4}" y="${G-hh-8}" width="${w+8}" height="10" fill="#fff" opacity=".7"/>`}${win(x,G-hh,w,hh,'#fff8d6')}`;
+ const tree=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-5" y="-6" width="10" height="26" fill="#8a5a2b"/><circle cy="-30" r="30" fill="#3fae4a"/><circle cx="-12" cy="-38" r="14" fill="#6fd06a"/></g>`;
+ const hall=`<g transform="translate(700 0)"><rect x="0" y="${G-150}" width="240" height="150" fill="#fff4e0"/><path d="M-14 ${G-150}h268l-134 -60Z" fill="#ffb347"/><circle cx="120" cy="${G-176}" r="20" fill="#fff" stroke="#2a2f45" stroke-width="4"/><path d="M120 ${G-176}v-12M120 ${G-176}h9" stroke="#2a2f45" stroke-width="3"/>${[20,60,100,140,180,212].map(x=>`<rect x="${x}" y="${G-130}" width="14" height="110" fill="#fff" stroke="#e8d9bd" stroke-width="2"/>`).join('')}<rect x="96" y="${G-60}" width="48" height="60" rx="24" fill="#2f7cf6"/><rect x="-10" y="${G-14}" width="260" height="14" fill="#e8d9bd"/></g>`;
+ const cols=['#ff7aa8','#ffd23f','#5fd3e6','#a98bff','#ff9f43','#7bdc8b','#5aa9ff'];
+ let city='';[[60,110,210],[180,90,150],[280,120,260],[410,90,180],[510,130,230],[1000,110,200],[1120,90,270],[1220,120,170],[1350,100,240],[1460,130,190]].forEach(([x,w,hh],i)=>city+=bl(x,w,hh,cols[i%7],i%3===1?50:0));
+ const trees=[[40,G+20,1],[650,G+10,.9],[980,G+14,1],[1560,G+20,1.1],[300,G+24,.8],[1300,G+22,.85]].map(t=>tree(...t)).join('');
+ $('scene').innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4dbdff"/><stop offset="1" stop-color="#c8efff"/></linearGradient><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8bd46a"/><stop offset="1" stop-color="#5cb84a"/></linearGradient></defs>
+ <rect width="${W}" height="${H}" fill="url(#sk)"/><circle cx="1420" cy="120" r="62" fill="#fff6b0"/><circle cx="1420" cy="120" r="46" fill="#ffe14d"/>
+ ${cl(220,140,1)}${cl(620,90,.8)}${cl(1050,170,1.1)}${cl(1250,70,.6)}
+ <g transform="translate(400 210)"><path d="M0 0c-34 0-50 26-50 50 0 30 30 48 42 60h16c12-12 42-30 42-60 0-24-16-50-50-50Z" fill="#ff6b3d"/><path d="M0 0c-14 0-20 26-20 50 0 30 12 48 14 60M0 0c14 0 20 26 20 50 0 30-12 48-14 60" stroke="#ffd23f" stroke-width="8" fill="none"/><rect x="-11" y="120" width="22" height="16" rx="3" fill="#8a5a2b"/><path d="M-8 110l3 10M8 110l-3 10" stroke="#5b3a1a" stroke-width="2"/></g>
+ <path d="M0 ${G-40}C200 ${G-120} 420 ${G-60} 620 ${G-100}S1100 ${G-130} 1300 ${G-80} 1600 ${G-110} 1600 ${G-110}V${G}H0Z" fill="#a9dd8c"/>
+ ${city}${hall}
+ <rect y="${G}" width="${W}" height="${H-G}" fill="url(#gr)"/>
+ <path d="M0 ${G+70}C400 ${G+50} 1200 ${G+90} 1600 ${G+60}" stroke="#a5e08a" stroke-width="30" fill="none" opacity=".6"/>
+ ${trees}</svg>`;
+}
 function start(d){
  let s=d&&d.teams?d:null;
  if(!s){try{s=JSON.parse(localStorage.getItem('htlv'))}catch(e){}}
  S=s&&s.teams?s:fresh(4);
- statics();render();drawPick();route();
+ scene();statics();render();drawPick();route();
  window.claude?.hot?.snapshot?.(()=>S);
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
