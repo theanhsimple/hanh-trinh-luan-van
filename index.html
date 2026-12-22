@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hành trình luận văn</title>
-<meta name="claude:search" content="Game cờ bàn ôn tập môn Phương pháp nghiên cứu khoa học cho học viên cao học, chơi theo đội trên một màn hình chiếu. Các đội đổ xúc xắc, đi trên bàn cờ 30 ô từ nhận đề tài tới bảo vệ luận văn, trả lời câu hỏi trắc nghiệm về đề tài, lý thuyết, giả thuyết, chọn mẫu, thang đo, EFA, CFA, SEM, trích dẫn. Có ô sự kiện, thẻ cơ hội, bảng điểm, luật chơi và ngân hàng câu hỏi có đáp án. Mở đầu bằng màn hình chọn số đội; luật chơi và câu hỏi ở trang riêng. Giống trò chơi bàn cờ đua về đích kết hợp đố vui.">
+<meta name="claude:search" content="Game cờ bàn ôn tập môn Phương pháp nghiên cứu khoa học cho học viên cao học, chơi theo đội trên một màn hình chiếu. Các đội đổ xúc xắc, đi vòng quanh bàn cờ vuông 32 ô từ nhận đề tài tới bảo vệ luận văn, trả lời câu hỏi trắc nghiệm về đề tài, lý thuyết, giả thuyết, chọn mẫu, thang đo, EFA, CFA, SEM, trích dẫn. Có ô sự kiện, thẻ cơ hội, bảng điểm, luật chơi và ngân hàng câu hỏi có đáp án. Mở đầu bằng màn hình chọn số đội; luật chơi và câu hỏi ở trang riêng. Bàn cờ vuông có ô chạy vòng quanh, góc lớn, giữa bàn là xúc xắc và chồng thẻ, giống các trò cờ bàn gia đình kết hợp đố vui.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light dark;--tb:light-dark(#ffffff,#1a2134);--edge:light-dark(#141a2a,#7d89aa);--mid:light-dark(#dbe5ff,#141c33);
 --bg:light-dark(#ffffff,#0f1422);--ink:light-dark(#141a2a,#eef1fa);--mut:light-dark(#566079,#a7b0c8);
 --band:light-dark(#2443b8,#182c80);--acc:#ff6b4a;--line:light-dark(#dfe3ee,#283150);--panel:light-dark(#f3f5fb,#161d31);
 --s0:#2d5bd7;--s1:#0b8a9c;--s2:#e2731c;--s3:#c8325f;--s4:#4b46b8;--ev:#f6c433;--ch:light-dark(#1d2433,#e9ecf6)}
@@ -31,27 +31,41 @@ header p{margin:6px 0 0;opacity:.88;max-width:60ch}
 nav{display:flex;gap:8px;flex-wrap:wrap}
 nav a{color:#fff;background:rgba(255,255,255,.14);padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:500;min-height:44px;display:inline-flex;align-items:center}
 nav a:hover{background:rgba(255,255,255,.24)}
-#game{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+#game{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start;max-width:1400px}
 @media(max-width:980px){#game{grid-template-columns:minmax(0,1fr)}}
-.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;background:var(--panel);padding:8px;border-radius:16px}
-.tile{--c:var(--s0);position:relative;background:color-mix(in srgb,var(--c) 13%,var(--bg));border:2px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:12px;padding:6px 7px 30px;min-height:104px;display:flex;flex-direction:column;gap:2px}
-.tile b{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:13px;background:var(--c);color:#fff;font-size:13px;align-self:flex-start;padding-inline:6px}
-.tile span{font-size:14px;font-weight:700;line-height:1.2}
-.tile small{font-size:13px;color:var(--mut);line-height:1.2}
-.tile.ev{--c:#c89400;background:var(--ev);border-color:#c89400;color:#1d2433}
-.tile.ev small{color:#4a3b00}
-.tile.ch{--c:#ff6b4a;background:var(--ch);border-color:var(--ch);color:var(--bg)}
-.tile.ch small{color:color-mix(in srgb,var(--bg) 75%,var(--ch))}
-.tile.fin{--c:var(--acc);background:var(--acc);border-color:#d94a2a;color:#fff}
-.tile.fin small{color:#fff}
-.tile.fin b{background:#fff;color:#d94a2a}
-.tile.fin svg{position:absolute;right:6px;top:6px;width:38px}
-.tile .dir{position:absolute;right:7px;top:6px;font-size:13px;opacity:.55;font-weight:800}
-.tile.now{box-shadow:0 0 0 3px var(--ink)}
-.toks{position:absolute;left:5px;right:5px;bottom:4px;display:flex;flex-wrap:wrap;gap:3px}
-.tok{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;border:2px solid #fff;box-shadow:0 2px 3px rgba(0,0,0,.35)}
-@media(max-width:600px){.tile{min-height:78px;padding:4px 4px 26px}.tile span{font-size:13px}.tile small{display:none}.tile b{min-width:22px;height:22px;font-size:13px}.tok{width:18px;height:18px;font-size:13px;border-width:1px}.board{gap:4px;padding:4px}.tile.fin svg{display:none}}
-@media(max-width:420px){.tile span{font-size:13px;word-break:normal;hyphens:auto}}
+.board{container-type:inline-size;display:grid;grid-template-columns:1.5fr repeat(7,minmax(0,1fr)) 1.5fr;grid-template-rows:1.5fr repeat(7,minmax(0,1fr)) 1.5fr;aspect-ratio:1;width:100%;max-width:calc(100dvh - 90px);margin:0 auto;background:var(--tb);border:3px solid var(--edge);box-shadow:0 12px 30px rgba(10,20,60,.18)}
+.tile{--c:var(--s0);position:relative;background:var(--tb);border:1px solid var(--edge);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.4cqi;padding:.8cqi;overflow:hidden}
+.tile::before{content:'';position:absolute;background:var(--c)}
+.s-b::before{left:0;right:0;top:0;height:22%}.s-b{padding-top:3.2cqi}
+.s-t::before{left:0;right:0;bottom:0;height:22%}.s-t{padding-bottom:3.2cqi}
+.s-l::before{top:0;bottom:0;right:0;width:20%}.s-l{padding-right:4.2cqi}
+.s-r::before{top:0;bottom:0;left:0;width:20%}.s-r{padding-left:4.2cqi}
+.s-k::before,.k-start::before,.k-chance::before,.k-adv::before,.k-back::before,.k-chal::before,.k-fin::before{display:none}
+.s-l.k-q,.s-r.k-q,.s-l:not(.k-q),.s-r:not(.k-q){padding-inline:1cqi}
+.s-l.k-q{padding-right:4.2cqi}.s-r.k-q{padding-left:4.2cqi}
+.s-b:not(.k-q){padding-top:.8cqi}.s-t:not(.k-q){padding-bottom:.8cqi}
+.tile b{font-size:max(9px,1.5cqi);color:var(--mut);font-weight:700;line-height:1}
+.tile span{font-size:max(9px,1.55cqi);font-weight:700;line-height:1.15}
+.tile .ico{display:block;width:4.6cqi;height:4.6cqi}
+.tile .ico svg{width:100%;height:100%}
+.k-chance{background:#fff3c4}.k-adv{background:#dcf3e6}.k-back{background:#ffe0dc}
+.k-chal{background:#1d2433;color:#fff}.k-chal b{color:#c7cee0}
+.k-start{background:#e3ebff}.k-fin{background:var(--acc);color:#fff}.k-fin b{color:#fff}
+.s-l:not(.s-k) .ico,.s-r:not(.s-k) .ico{display:none}.s-k span{font-size:max(10px,1.8cqi)}.s-k .ico{width:5.6cqi;height:5.6cqi}
+:root[data-theme=dark] .k-chance,:root[data-theme=dark] .k-adv,:root[data-theme=dark] .k-back,:root[data-theme=dark] .k-start{color:#141a2a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.k-chance,.k-adv,.k-back,.k-start){color:#141a2a}:root:not([data-theme=light]) :is(.k-chance,.k-adv,.k-back,.k-start) b{color:#4a5470}}
+.tile.now{outline:.6cqi solid var(--acc);outline-offset:-.6cqi;z-index:1}
+.toks{position:absolute;inset:auto 2px 2px 2px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px;z-index:2}
+.tok{width:max(14px,2.8cqi);height:max(14px,2.8cqi);border-radius:50%;display:grid;place-items:center;font-size:max(9px,1.5cqi);font-weight:800;color:#fff;border:2px solid #fff;box-shadow:0 2px 3px rgba(0,0,0,.4)}
+#center{grid-area:2/2/9/9;position:relative;display:grid;place-items:center;align-content:center;gap:2cqi;padding:3cqi;background:var(--mid);border:1px solid var(--edge);overflow:hidden}
+.logo{font-weight:800;font-size:6.2cqi;line-height:.95;text-align:center;color:#fff;background:var(--band);padding:1.6cqi 3.4cqi 2cqi;border-radius:2cqi;box-shadow:0 1cqi 0 #141a2a}
+.deck{position:absolute;width:12cqi;height:15cqi;border:.5cqi dashed var(--edge);border-radius:1.4cqi;display:grid;place-items:center;font-weight:800;font-size:max(10px,1.7cqi);color:var(--ink);background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.dk1{left:3cqi;bottom:4cqi;transform:rotate(-8deg)}.dk2{right:3cqi;bottom:4cqi;transform:rotate(8deg)}.deck span{padding:0 .6cqi;line-height:1.15}
+.dk1 span::before{content:'';display:block;width:3.6cqi;height:3.6cqi;margin:0 auto .4cqi;border-radius:50%;background:var(--ev)}
+.dk2 span::before{content:'';display:block;width:3.6cqi;height:3.6cqi;margin:0 auto .4cqi;border-radius:50%;background:#1d2433}
+.turnbox{background:var(--bg);border-radius:2cqi;padding:2cqi 2.4cqi;width:min(38cqi,100%);box-shadow:0 .8cqi 2.4cqi rgba(10,20,60,.18);position:relative}
+.turnbox .row{margin-top:1.2cqi}.turnbox .row button{flex:1;min-height:40px;padding:6px 8px;font-size:15px}
+@media(max-width:700px){.board .tile span{display:none}.tile b{font-size:max(10px,2.4cqi);color:inherit}.k-q b{color:var(--ink)}.deck{display:none}.logo{font-size:8cqi}.turnbox{width:100%;padding:10px}.turn .who strong{font-size:18px}.die{width:52px;height:52px;padding:6px}.die i{width:9px;height:9px}#roll{min-height:44px;font-size:17px;margin-top:8px}.turnbox .row{display:none}.tile .ico{width:5.4cqi;height:5.4cqi}}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:var(--mut)}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
 aside{display:grid;gap:14px}
@@ -180,18 +194,24 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 <main class="band">
  <div class="wrap" id="game">
   <div>
-   <div class="board" id="board" aria-label="Bàn cờ 30 ô"></div>
+   <div class="board" id="board" aria-label="Bàn cờ 32 ô">
+    <div id="center">
+     <div class="deck dk1" aria-hidden="true"><span>Thẻ cơ hội</span></div>
+     <div class="deck dk2" aria-hidden="true"><span>Hội đồng</span></div>
+     <div class="logo">Hành trình<br>luận văn</div>
+     <div class="turnbox">
+      <div class="turn">
+       <div class="who"><small>Lượt của</small><strong id="who">Đội 1</strong><small id="where">Đang ở ô 1</small></div>
+       <div class="die" id="die" aria-live="polite" aria-label="Xúc xắc"></div>
+      </div>
+      <button id="roll">Đổ xúc xắc</button>
+      <div class="row"><button class="ghost" id="undo">Hoàn tác</button><button class="ghost" id="new">Ván mới</button></div>
+     </div>
+    </div>
+   </div>
    
   </div>
   <aside>
-   <div class="card">
-    <div class="turn">
-     <div class="who"><small>Lượt của</small><strong id="who">Đội 1</strong><small id="where">Đang ở ô 1</small></div>
-     <div class="die" id="die" aria-live="polite" aria-label="Xúc xắc"></div>
-    </div>
-    <button id="roll">Đổ xúc xắc</button>
-    <div class="row"><button class="ghost" id="undo">Hoàn tác lượt</button><button class="ghost" id="new">Ván mới</button></div>
-   </div>
    <div class="card">
     <table><thead><tr><th>Đội</th><th>Ô</th><th style="text-align:right">Điểm</th><th></th></tr></thead><tbody id="score"></tbody></table>
     
@@ -239,7 +259,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
    <div class="card" style="background:var(--bg)">
     <h3>Về đích và xếp hạng</h3>
     <ul>
-     <li>Không cần đổ đúng số: chạm ô 30 là vào phần bảo vệ.</li>
+     <li>Không cần đổ đúng số: chạm ô 32 là vào phần bảo vệ.</li>
      <li>Bảo vệ gồm tối đa 3 câu hỏi ngẫu nhiên từ mọi chương. Đúng 2 câu là bảo vệ thành công, được 50 điểm và thắng ván.</li>
      <li>Sai 2 câu thì hội đồng yêu cầu chỉnh sửa: lùi 3 ô, lượt sau thử lại.</li>
      <li>Nếu hết giờ học mà chưa ai bảo vệ xong, xếp hạng theo ô đang đứng, bằng ô thì so điểm.</li>
@@ -254,7 +274,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 <section class="band" id="ban-co">
  <div class="wrap">
   <h2>Sơ đồ bàn cờ</h2>
-  <p style="margin:0 0 6px;max-width:70ch">Bàn cờ có 30 ô chạy hình chữ chi, chia thành 5 giai đoạn theo đúng tiến trình làm luận văn. Mỗi ô kiến thức rút câu hỏi từ một chương, câu hỏi không lặp lại cho tới khi dùng hết chương đó.</p>
+  <p style="margin:0 0 6px;max-width:70ch">Bàn cờ vuông có 32 ô chạy một vòng quanh bàn, chia thành 5 giai đoạn theo đúng tiến trình làm luận văn. Mỗi ô kiến thức rút câu hỏi từ một chương, câu hỏi không lặp lại cho tới khi dùng hết chương đó.</p>
   <div class="flow" id="flow"></div>
   <div class="scroll"><table class="stack" id="map"><thead><tr><th>Ô</th><th>Tên ô</th><th>Giai đoạn</th><th>Loại và hiệu ứng</th></tr></thead><tbody></tbody></table></div>
  </div>
@@ -291,31 +311,33 @@ const T=[
 {n:'Nhận đề tài',t:'start',s:0},
 {n:'Ý tưởng nghiên cứu',t:'q',c:'dt',s:0},
 {n:'Vấn đề nghiên cứu',t:'q',c:'dt',s:0},
-{n:'Gặp GVHD góp ý',t:'adv',v:2,s:0},
+{n:'Thẻ cơ hội',t:'chance',s:0},
 {n:'Tổng quan tài liệu',t:'q',c:'lt',s:0},
 {n:'Khoảng trống nghiên cứu',t:'q',c:'dt',s:0},
-{n:'Cơ sở lý thuyết',t:'q',c:'lt',s:1},
-{n:'Thẻ cơ hội',t:'chance',s:1},
+{n:'Gặp GVHD góp ý',t:'adv',v:2,s:0},
+{n:'Cơ sở lý thuyết',t:'q',c:'lt',s:0},
+{n:'Hội đồng duyệt đề cương',t:'chal',v:3,s:1},
 {n:'Mục tiêu và câu hỏi',t:'q',c:'mt',s:1},
 {n:'Giả thuyết',t:'q',c:'mt',s:1},
+{n:'Thẻ cơ hội',t:'chance',s:1},
 {n:'Mô hình nghiên cứu',t:'q',c:'mt',s:1},
-{n:'Hội đồng duyệt đề cương',t:'chal',v:3,s:1},
-{n:'Thiết kế nghiên cứu',t:'q',c:'pp',s:2},
-{n:'Thang đo',t:'q',c:'td',s:2},
-{n:'Bảng hỏi',t:'q',c:'td',s:2},
-{n:'Thẻ cơ hội',t:'chance',s:2},
+{n:'Thiết kế nghiên cứu',t:'q',c:'pp',s:1},
+{n:'Thang đo',t:'q',c:'td',s:1},
+{n:'Bảng hỏi',t:'q',c:'td',s:1},
+{n:'Dữ liệu bị lỗi',t:'back',v:3,s:2},
 {n:'Chọn mẫu',t:'q',c:'mau',s:2},
 {n:'Cỡ mẫu',t:'q',c:'mau',s:2},
-{n:'Dữ liệu bị lỗi',t:'back',v:3,s:2},
+{n:'Thẻ cơ hội',t:'chance',s:2},
 {n:'Phương pháp thu thập',t:'q',c:'pp',s:2},
 {n:'Độ tin cậy thang đo',t:'q',c:'pt',s:3},
 {n:'Phân tích EFA',t:'q',c:'pt',s:3},
-{n:'Thẻ cơ hội',t:'chance',s:3},
 {n:'Phân tích CFA',t:'q',c:'pt',s:3},
-{n:'SEM và hồi quy',t:'q',c:'pt',s:3},
 {n:'Kiểm tra trùng lặp',t:'chal',v:2,c:'vt',s:4},
+{n:'SEM và hồi quy',t:'q',c:'pt',s:3},
 {n:'Thảo luận kết quả',t:'q',c:'vt',s:4},
+{n:'Thẻ cơ hội',t:'chance',s:4},
 {n:'Trích dẫn tài liệu',t:'q',c:'vt',s:4},
+{n:'Hàm ý và hạn chế',t:'q',c:'vt',s:4},
 {n:'Hội đồng chất vấn',t:'chal',v:4,s:4},
 {n:'Bảo vệ luận văn',t:'fin',s:4}];
 const FIN=T.length-1;
@@ -417,15 +439,28 @@ const log=m=>{S.log.unshift(m);S.log=S.log.slice(0,40)};
 const cur=()=>S.teams[S.turn];
 
 // ---- render
+const ICO={
+start:'<svg viewBox="0 0 40 40"><path d="M8 6h20l6 6v22H8Z" fill="#fff" stroke="#141a2a" stroke-width="2.5"/><path d="M13 16h16M13 22h16M13 28h10" stroke="#2d5bd7" stroke-width="2.5"/></svg>',
+fin:'<svg viewBox="0 0 40 30"><path d="M20 2 38 10 20 18 2 10Z" fill="#141a2a"/><path d="M10 14v7c0 3 5 5 10 5s10-2 10-5v-7l-10 4.5Z" fill="#2b3346"/><path d="M34 11.5v10" stroke="#ffd84a" stroke-width="2"/><circle cx="34" cy="23" r="2" fill="#ffd84a"/></svg>',
+chal:'<svg viewBox="0 0 40 40"><rect x="4" y="22" width="32" height="12" rx="2" fill="#8a5a2b"/><circle cx="12" cy="14" r="5" fill="#ffd2b0"/><circle cx="20" cy="12" r="5" fill="#ffd2b0"/><circle cx="28" cy="14" r="5" fill="#ffd2b0"/><path d="M6 22c1-4 4-5 6-5s5 1 6 5M14 22c1-5 4-6 6-6s5 1 6 6M22 22c1-4 4-5 6-5s5 1 6 5" fill="#141a2a"/></svg>',
+back:'<svg viewBox="0 0 40 40"><ellipse cx="20" cy="9" rx="13" ry="5" fill="#fff" stroke="#141a2a" stroke-width="2"/><path d="M7 9v20c0 3 6 5 13 5s13-2 13-5V9" fill="#fff" stroke="#141a2a" stroke-width="2"/><path d="m14 17 12 10M26 17 14 27" stroke="#d33b3b" stroke-width="4" stroke-linecap="round"/></svg>',
+chance:'<svg viewBox="0 0 40 40"><rect x="9" y="5" width="22" height="30" rx="3" fill="#fff" stroke="#141a2a" stroke-width="2.5" transform="rotate(-10 20 20)"/><path d="M17 16c0-3 6-3 6 0s-3 3-3 6M20 27v1" stroke="#e2731c" stroke-width="3" stroke-linecap="round" fill="none"/></svg>',
+adv:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#fff" stroke="#141a2a" stroke-width="2.5"/><path d="M11 20h16m-6-7 7 7-7 7" stroke="#178a4c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>'};
+function cell(i){ // 9x9, 0 = góc dưới phải, đi ngược chiều kim đồng hồ
+ if(i<=8)return [9,9-i,i%8?'b':'k'];
+ if(i<=16)return [17-i,1,i%8?'l':'k'];
+ if(i<=24)return [1,i-15,i%8?'t':'k'];
+ return [i-23,9,'r'];
+}
 function drawBoard(){
- $('board').innerHTML=T.map((t,i)=>{
-  const r=Math.floor(i/6),c=r%2?5-i%6:i%6;
-  const cls=t.t==='adv'||t.t==='back'||t.t==='chance'?'ev':t.t==='chal'?'ch':t.t==='fin'?'fin':'';
-  const dir=i===FIN?'':(i%6===5?'↓':(r%2?'←':'→'));
+ const b=$('board');b.querySelectorAll('.tile').forEach(e=>e.remove());
+ b.insertAdjacentHTML('beforeend',T.map((t,i)=>{
+  const [r,c,sd]=cell(i);
+  const kind=t.t==='q'?'q':t.t;
   const toks=S.teams.map((m,k)=>m.pos===i?`<span class="tok" style="background:${COL[k]}" title="${esc(m.name)}">${k+1}</span>`:'').join('');
-  const cap=t.t==='fin'?'<svg viewBox="0 0 40 30" aria-hidden="true"><path d="M20 2 38 10 20 18 2 10Z" fill="#141a2a"/><path d="M10 14v7c0 3 5 5 10 5s10-2 10-5v-7l-10 4.5Z" fill="#2b3346"/><path d="M34 11.5v10" stroke="#ffd84a" stroke-width="2"/><circle cx="34" cy="23" r="2" fill="#ffd84a"/></svg>':'';
-  return `<div class="tile ${cls}${S.teams[S.turn]?.pos===i&&S.win<0?' now':''}" style="grid-row:${r+1};grid-column:${c+1};${cls?'':`--c:${STG[t.s].c}`}">
-   <b>${i+1}</b><span>${t.n}</span>${cap}${dir&&!cap?`<i class="dir" aria-hidden="true">${dir}</i>`:''}<div class="toks">${toks}</div></div>`}).join('');
+  const lab=t.t==='q'?'':(ICO[t.t]||'');
+  return `<div class="tile k-${kind} s-${sd}${S.teams[S.turn]?.pos===i&&S.win<0?' now':''}" style="grid-row:${r};grid-column:${c};--c:${STG[t.s].c}" title="Ô ${i+1}: ${t.n}">
+   <b>${i+1}</b><span>${t.n}</span>${lab?`<i class="ico" aria-hidden="true">${lab}</i>`:''}<div class="toks">${toks}</div></div>`}).join(''));
 }
 function drawDie(n){const P={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};$('die').innerHTML=Array.from({length:9},(_,i)=>`<i class="${P[n].includes(i)?'on':''}"></i>`).join('');$('die').setAttribute('aria-label','Xúc xắc: '+n)}
 function render(){
@@ -540,13 +575,13 @@ function statics(){
  false&&(STG.map((s,i)=>`<span><i style="background:${s.c}"></i>${s.n}</span>`).join('')+'<span><i style="background:var(--ev)"></i>Sự kiện</span><span><i style="background:var(--ch)"></i>Thử thách</span>');
  $('flow').innerHTML=STG.map(s=>`<span style="background:${s.c}">${s.n}</span>`).join('');
  const sp=[
-  ['adv','#b98900','Gặp GVHD góp ý (ô 4)','Tiến thêm 2 ô, không phải trả lời.'],
-  ['back','#b98900','Dữ liệu bị lỗi (ô 19)','Lùi 3 ô vì phải khảo sát bổ sung.'],
-  ['chance','#b98900','Thẻ cơ hội (ô 8, 16, 23)','Rút ngẫu nhiên: được điểm, tiến, lùi, mất lượt hoặc câu hỏi nhanh +15.'],
-  ['chal','#1d2433','Hội đồng duyệt đề cương (ô 12)','Câu hỏi bất kỳ chương. Đúng +20, sai lùi 3 ô.'],
-  ['chal','#1d2433','Kiểm tra trùng lặp (ô 26)','Câu hỏi về trích dẫn và đạo đức. Đúng +20, sai lùi 2 ô.'],
-  ['chal','#1d2433','Hội đồng chất vấn (ô 29)','Câu hỏi bất kỳ chương. Đúng +20, sai lùi 4 ô.'],
-  ['fin','#d94a2a','Bảo vệ luận văn (ô 30)','Đúng 2 trên tối đa 3 câu là thắng, +50 điểm. Sai 2 câu lùi 3 ô.']];
+  ['adv','#178a4c','Gặp GVHD góp ý (ô 7)','Tiến thêm 2 ô, không phải trả lời.'],
+  ['back','#d33b3b','Dữ liệu bị lỗi (góc, ô 17)','Lùi 3 ô vì phải khảo sát bổ sung.'],
+  ['chance','#b98900','Thẻ cơ hội (ô 4, 12, 20, 28)','Rút ngẫu nhiên: được điểm, tiến, lùi, mất lượt hoặc câu hỏi nhanh +15.'],
+  ['chal','#1d2433','Hội đồng duyệt đề cương (góc, ô 9)','Câu hỏi bất kỳ chương. Đúng +20, sai lùi 3 ô.'],
+  ['chal','#1d2433','Kiểm tra trùng lặp (góc, ô 25)','Câu hỏi về trích dẫn và đạo đức. Đúng +20, sai lùi 2 ô.'],
+  ['chal','#1d2433','Hội đồng chất vấn (ô 31)','Câu hỏi bất kỳ chương. Đúng +20, sai lùi 4 ô.'],
+  ['fin','#d94a2a','Bảo vệ luận văn (ô 32)','Đúng 2 trên tối đa 3 câu là thắng, +50 điểm. Sai 2 câu lùi 3 ô.']];
  $('special').innerHTML=sp.map(x=>`<div><b style="background:${x[1]}">${x[2].match(/\d+/g).slice(-1)}</b><p><strong>${x[2]}</strong><br>${x[3]}</p></div>`).join('');
  document.querySelector('#map tbody').innerHTML=T.map((t,i)=>`<tr><td>${i+1}</td><td>${t.n}</td><td>${STG[t.s].n}</td><td>${sub(t)}</td></tr>`).join('');
  let n=0;
