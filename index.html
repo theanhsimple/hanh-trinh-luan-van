@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hành trình luận văn</title>
-<meta name="claude:search" content="Game cờ bàn ôn tập môn Phương pháp nghiên cứu khoa học cho học viên cao học, chơi theo đội trên một màn hình chiếu. Các đội đổ xúc xắc, đi vòng quanh bàn cờ vuông 32 ô từ nhận đề tài tới bảo vệ luận văn, trả lời câu hỏi trắc nghiệm về đề tài, lý thuyết, giả thuyết, chọn mẫu, thang đo, EFA, CFA, SEM, trích dẫn. Có ô sự kiện, thẻ cơ hội, bảng điểm, luật chơi và ngân hàng câu hỏi có đáp án. Mở đầu bằng màn hình chọn số đội; luật chơi và câu hỏi ở trang riêng. Bàn cờ vuông có ô chạy vòng quanh, góc lớn, giữa bàn là xúc xắc và chồng thẻ, giống các trò cờ bàn gia đình kết hợp đố vui.">
+<meta name="claude:search" content="Game cờ bàn ôn tập môn Phương pháp nghiên cứu khoa học cho học viên cao học, chơi theo đội trên một màn hình chiếu. Các đội đổ xúc xắc, đi vòng quanh bàn cờ vuông 32 ô từ nhận đề tài tới bảo vệ luận văn, trả lời câu hỏi trắc nghiệm về đề tài, lý thuyết, giả thuyết, chọn mẫu, thang đo, EFA, CFA, SEM, trích dẫn. Có ô sự kiện, thẻ cơ hội, bảng điểm, luật chơi và ngân hàng câu hỏi có đáp án. Mở đầu bằng màn hình chọn số đội; luật chơi và câu hỏi ở trang riêng. Bàn cờ vuông có ô chạy vòng quanh, bàn nghiêng 3D với nhân vật đội đội mũ tốt nghiệp nhảy từng ô, giống các trò cờ bàn gia đình kết hợp đố vui.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -33,7 +33,8 @@ nav a{color:#fff;background:rgba(255,255,255,.14);padding:10px 14px;border-radiu
 nav a:hover{background:rgba(255,255,255,.24)}
 #game{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start;max-width:1400px}
 @media(max-width:980px){#game{grid-template-columns:minmax(0,1fr)}}
-.board{container-type:inline-size;display:grid;grid-template-columns:1.5fr repeat(7,minmax(0,1fr)) 1.5fr;grid-template-rows:1.5fr repeat(7,minmax(0,1fr)) 1.5fr;aspect-ratio:1;width:100%;max-width:calc(100dvh - 90px);margin:0 auto;background:var(--tb);border:3px solid var(--edge);box-shadow:0 12px 30px rgba(10,20,60,.18)}
+.stage{perspective:1700px;perspective-origin:50% 40%;padding:0 0 2vw}
+.board{position:relative;transform:rotateX(28deg);transform-origin:50% 55%;transform-style:preserve-3d;container-type:inline-size;display:grid;grid-template-columns:1.5fr repeat(7,minmax(0,1fr)) 1.5fr;grid-template-rows:1.5fr repeat(7,minmax(0,1fr)) 1.5fr;aspect-ratio:1;width:100%;max-width:calc(100dvh - 190px);margin:-3vh auto 0;background:var(--tb);border:3px solid var(--edge);box-shadow:0 1.1cqi 0 #1c2f86,0 2.6cqi 4cqi rgba(10,20,60,.3)}
 .tile{--c:var(--s0);position:relative;background:var(--tb);border:1px solid var(--edge);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.4cqi;padding:.8cqi;overflow:hidden}
 .tile::before{content:'';position:absolute;background:var(--c)}
 .s-b::before{left:0;right:0;top:0;height:22%}.s-b{padding-top:3.2cqi}
@@ -54,18 +55,27 @@ nav a:hover{background:rgba(255,255,255,.24)}
 .s-l:not(.s-k) .ico,.s-r:not(.s-k) .ico{display:none}.s-k span{font-size:max(10px,1.8cqi)}.s-k .ico{width:5.6cqi;height:5.6cqi}
 :root[data-theme=dark] .k-chance,:root[data-theme=dark] .k-adv,:root[data-theme=dark] .k-back,:root[data-theme=dark] .k-start{color:#141a2a}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.k-chance,.k-adv,.k-back,.k-start){color:#141a2a}:root:not([data-theme=light]) :is(.k-chance,.k-adv,.k-back,.k-start) b{color:#4a5470}}
-.tile.now{outline:.6cqi solid var(--acc);outline-offset:-.6cqi;z-index:1}
+.tile.now{outline:.6cqi solid var(--acc);outline-offset:-.6cqi;z-index:1;background:color-mix(in srgb,var(--acc) 22%,var(--tb))}
 .toks{position:absolute;inset:auto 2px 2px 2px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px;z-index:2}
 .tok{width:max(14px,2.8cqi);height:max(14px,2.8cqi);border-radius:50%;display:grid;place-items:center;font-size:max(9px,1.5cqi);font-weight:800;color:#fff;border:2px solid #fff;box-shadow:0 2px 3px rgba(0,0,0,.4)}
+#pawns{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d}
+.pawn{position:absolute;width:0;height:0;transition:left .16s ease-out,top .16s ease-out;transform-style:preserve-3d}
+.shd{position:absolute;width:5.4cqi;height:2.6cqi;left:-2.7cqi;top:-1.3cqi;border-radius:50%;background:rgba(10,15,40,.38)}
+.pawn.cur .shd{background:var(--acc);box-shadow:0 0 0 .6cqi rgba(255,107,74,.35);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 1.4cqi rgba(255,107,74,0)}}
+.fig{position:absolute;left:-3.2cqi;bottom:0;width:6.4cqi;height:10cqi;transform-origin:50% 100%;transform:rotateX(-34deg)}
+.pawn.cur .fig{left:-4cqi;width:8cqi;height:12.5cqi}
+.fig svg{width:100%;height:100%;display:block;filter:drop-shadow(0 .3cqi 0 rgba(0,0,0,.25))}
+.hop .fig svg{animation:hop .17s ease-out}
+@keyframes hop{50%{transform:translateY(-35%)}}
 #center{grid-area:2/2/9/9;position:relative;display:grid;place-items:center;align-content:center;gap:2cqi;padding:3cqi;background:var(--mid);border:1px solid var(--edge);overflow:hidden}
-.logo{font-weight:800;font-size:6.2cqi;line-height:.95;text-align:center;color:#fff;background:var(--band);padding:1.6cqi 3.4cqi 2cqi;border-radius:2cqi;box-shadow:0 1cqi 0 #141a2a}
+.logo{font-weight:800;font-size:8cqi;line-height:.95;text-align:center;color:#fff;background:var(--band);padding:1.6cqi 3.4cqi 2cqi;border-radius:2cqi;box-shadow:0 1cqi 0 #141a2a}
 .deck{position:absolute;width:12cqi;height:15cqi;border:.5cqi dashed var(--edge);border-radius:1.4cqi;display:grid;place-items:center;font-weight:800;font-size:max(10px,1.7cqi);color:var(--ink);background:color-mix(in srgb,var(--bg) 70%,transparent)}
 .dk1{left:3cqi;bottom:4cqi;transform:rotate(-8deg)}.dk2{right:3cqi;bottom:4cqi;transform:rotate(8deg)}.deck span{padding:0 .6cqi;line-height:1.15}
 .dk1 span::before{content:'';display:block;width:3.6cqi;height:3.6cqi;margin:0 auto .4cqi;border-radius:50%;background:var(--ev)}
 .dk2 span::before{content:'';display:block;width:3.6cqi;height:3.6cqi;margin:0 auto .4cqi;border-radius:50%;background:#1d2433}
-.turnbox{background:var(--bg);border-radius:2cqi;padding:2cqi 2.4cqi;width:min(38cqi,100%);box-shadow:0 .8cqi 2.4cqi rgba(10,20,60,.18);position:relative}
-.turnbox .row{margin-top:1.2cqi}.turnbox .row button{flex:1;min-height:40px;padding:6px 8px;font-size:15px}
-@media(max-width:700px){.board .tile span{display:none}.tile b{font-size:max(10px,2.4cqi);color:inherit}.k-q b{color:var(--ink)}.deck{display:none}.logo{font-size:8cqi}.turnbox{width:100%;padding:10px}.turn .who strong{font-size:18px}.die{width:52px;height:52px;padding:6px}.die i{width:9px;height:9px}#roll{min-height:44px;font-size:17px;margin-top:8px}.turnbox .row{display:none}.tile .ico{width:5.4cqi;height:5.4cqi}}
+.turnbox .row{margin-top:10px}.turnbox .row button{flex:1;min-height:40px;padding:6px 8px;font-size:15px}
+@media(max-width:700px){.board .tile span{display:none}.tile b{font-size:max(10px,2.4cqi);color:inherit}.k-q b{color:var(--ink)}.deck{display:none}.logo{font-size:8cqi}.board{transform:rotateX(22deg)}.tile .ico{width:5.4cqi;height:5.4cqi}}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:var(--mut)}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
 aside{display:grid;gap:14px}
@@ -194,24 +204,25 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 <main class="band">
  <div class="wrap" id="game">
   <div>
-   <div class="board" id="board" aria-label="Bàn cờ 32 ô">
+   <div class="stage"><div class="board" id="board" aria-label="Bàn cờ 32 ô">
     <div id="center">
      <div class="deck dk1" aria-hidden="true"><span>Thẻ cơ hội</span></div>
      <div class="deck dk2" aria-hidden="true"><span>Hội đồng</span></div>
      <div class="logo">Hành trình<br>luận văn</div>
-     <div class="turnbox">
-      <div class="turn">
-       <div class="who"><small>Lượt của</small><strong id="who">Đội 1</strong><small id="where">Đang ở ô 1</small></div>
-       <div class="die" id="die" aria-live="polite" aria-label="Xúc xắc"></div>
-      </div>
-      <button id="roll">Đổ xúc xắc</button>
-      <div class="row"><button class="ghost" id="undo">Hoàn tác</button><button class="ghost" id="new">Ván mới</button></div>
-     </div>
     </div>
-   </div>
+    <div id="pawns" aria-hidden="true"></div>
+   </div></div>
    
   </div>
   <aside>
+   <div class="card turnbox">
+   <div class="turn">
+    <div class="who"><small>Lượt của</small><strong id="who">Đội 1</strong><small id="where">Đang ở ô 1</small></div>
+    <div class="die" id="die" aria-live="polite" aria-label="Xúc xắc"></div>
+   </div>
+   <button id="roll">Đổ xúc xắc</button>
+   <div class="row"><button class="ghost" id="undo">Hoàn tác</button><button class="ghost" id="new">Ván mới</button></div>
+   </div>
    <div class="card">
     <table><thead><tr><th>Đội</th><th>Ô</th><th style="text-align:right">Điểm</th><th></th></tr></thead><tbody id="score"></tbody></table>
     
@@ -457,10 +468,21 @@ function drawBoard(){
  b.insertAdjacentHTML('beforeend',T.map((t,i)=>{
   const [r,c,sd]=cell(i);
   const kind=t.t==='q'?'q':t.t;
-  const toks=S.teams.map((m,k)=>m.pos===i?`<span class="tok" style="background:${COL[k]}" title="${esc(m.name)}">${k+1}</span>`:'').join('');
   const lab=t.t==='q'?'':(ICO[t.t]||'');
   return `<div class="tile k-${kind} s-${sd}${S.teams[S.turn]?.pos===i&&S.win<0?' now':''}" style="grid-row:${r};grid-column:${c};--c:${STG[t.s].c}" title="Ô ${i+1}: ${t.n}">
-   <b>${i+1}</b><span>${t.n}</span>${lab?`<i class="ico" aria-hidden="true">${lab}</i>`:''}<div class="toks">${toks}</div></div>`}).join(''));
+   <b>${i+1}</b><span>${t.n}</span>${lab?`<i class="ico" aria-hidden="true">${lab}</i>`:''}</div>`}).join(''));
+ drawPawns();
+}
+const CW=[1.5,1,1,1,1,1,1,1,1.5],mid=c=>(CW.slice(0,c-1).reduce((a,b)=>a+b,0)+CW[c-1]/2)*10;
+const OFF=[[0,0],[-2.2,1.2],[2.2,1.2],[-2.2,-1.4],[2.2,-1.4],[0,2.4]];
+const fig=(c,n)=>`<svg viewBox="0 0 40 64"><path d="M9 62c0-14 3-26 11-26s11 12 11 26Z" fill="${c}" stroke="#141a2a" stroke-width="2"/><path d="M14 42c2 3 10 3 12 0" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/><text x="20" y="57" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Be Vietnam Pro,sans-serif">${n}</text><circle cx="20" cy="25" r="10.5" fill="#ffd9b8" stroke="#141a2a" stroke-width="2"/><circle cx="16.5" cy="25" r="1.6" fill="#141a2a"/><circle cx="23.5" cy="25" r="1.6" fill="#141a2a"/><path d="M17 30c2 1.6 4 1.6 6 0" stroke="#141a2a" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M20 7 36 13 20 19 4 13Z" fill="#141a2a"/><path d="M11 15.5v4c3 2 15 2 18 0v-4l-9 3.5Z" fill="#2b3346"/><path d="M33 14v9" stroke="#ffd84a" stroke-width="1.8"/><circle cx="33" cy="24" r="1.8" fill="#ffd84a"/></svg>`;
+function drawPawns(){
+ const L=$('pawns');
+ if(L.children.length!==S.teams.length)L.innerHTML=S.teams.map((m,k)=>`<div class="pawn" id="pw${k}"><i class="shd"></i><div class="fig">${fig(COL[k],k+1)}</div></div>`).join('');
+ const seen={};
+ S.teams.forEach((m,k)=>{const [r,c]=cell(m.pos);const j=seen[m.pos]=(seen[m.pos]??-1)+1;const [dx,dy]=OFF[j%6];
+  const e=$('pw'+k);e.style.left=`calc(${mid(c)}% + ${dx}cqi)`;e.style.top=`calc(${mid(r)}% + ${dy}cqi)`;e.style.zIndex=10+r*10+j;e.classList.toggle('cur',k===S.turn&&S.win<0);
+  e.querySelector('title')||0});
 }
 function drawDie(n){const P={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};$('die').innerHTML=Array.from({length:9},(_,i)=>`<i class="${P[n].includes(i)?'on':''}"></i>`).join('');$('die').setAttribute('aria-label','Xúc xắc: '+n)}
 function render(){
@@ -511,7 +533,8 @@ function ask(head,small,color,cat){return new Promise(res=>{
 
 async function walk(t,to){
  const step=to>t.pos?1:-1;
- while(t.pos!==to){t.pos+=step;drawBoard();await sleep(170)}
+ const e=$('pw'+S.teams.indexOf(t));
+ while(t.pos!==to){t.pos+=step;drawBoard();if(e){e.classList.remove('hop');void e.offsetWidth;e.classList.add('hop')}await sleep(230)}
 }
 
 async function resolve(t,from){
@@ -593,7 +616,7 @@ function statics(){
 $('roll').onclick=roll;
 $('undo').onclick=()=>{if(busy||!H.length)return;S=JSON.parse(H.pop());render()};
 $('new').onclick=()=>{if(busy)return;push();const names=S.teams.map(m=>m.name),secs=S.secs;S=fresh(S.teams.length,names);S.secs=secs;render()};
-$('nTeams').onchange=e=>{push();const names=S.teams.map(m=>m.name),secs=S.secs;S=fresh(+e.target.value,names);S.secs=secs;$('names').innerHTML='';render()};
+$('nTeams').onchange=e=>{$('pawns').innerHTML='';push();const names=S.teams.map(m=>m.name),secs=S.secs;S=fresh(+e.target.value,names);S.secs=secs;$('names').innerHTML='';render()};
 $('secs').onchange=e=>{S.secs=+e.target.value;render()};
 $('names').addEventListener('input',e=>{const i=+e.target.id.slice(2);if(S.teams[i]){S.teams[i].name=e.target.value.trim()||`Đội ${i+1}`;const keep=document.activeElement;drawBoard();$('who').textContent=S.win>=0?S.teams[S.win].name+' thắng!':cur().name;$('score').innerHTML='';render();keep?.focus()}});
 $('score').addEventListener('click',e=>{const b=e.target.closest('[data-pm]');if(!b)return;const [i,v]=b.dataset.pm.split(',').map(Number);push();S.teams[i].pts+=v;log(`Quản trò ${v>0?'cộng':'trừ'} 5 điểm cho ${S.teams[i].name}.`);render()});
